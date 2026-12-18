@@ -877,6 +877,7 @@
             TAB_IDS.forEach(id => {
                 const view = document.getElementById('tab-' + id);
                 if (view) view.classList.toggle('hidden', id !== tabName);
+                if (id === 'visit' && tabName === 'visit') selectExploreWay(activeExploreWay || 'lodges', false);
             });
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
                 btn.classList.toggle('active-tab', btn.dataset.tab === tabName);
@@ -1605,7 +1606,14 @@ Every property card in the directory below opens a full detail view with coordin
 
         function selectExploreWay(key, shouldScroll = true) {
             activeExploreWay = EXPLORE_WAYS[key] ? key : 'lodges';
-            const data = EXPLORE_WAYS[activeExploreWay];
+            const raw = EXPLORE_WAYS[activeExploreWay] || EXPLORE_WAYS.lodges;
+            const data = {
+                kicker: raw.kicker || 'Visit the Maasai Mara',
+                title: raw.title || raw.label || 'Explore',
+                summary: raw.summary || raw.subtitle || '',
+                image: raw.image || 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=85',
+                points: Array.isArray(raw.points) ? raw.points : []
+            };
 
             document.querySelectorAll('.explore-card').forEach(btn => {
                 const isActive = btn.dataset.explore === activeExploreWay;
@@ -1690,7 +1698,25 @@ Every property card in the directory below opens a full detail view with coordin
                 ['content/wonders.json', (d) => { if (d && typeof d === 'object') Object.assign(WONDERS_DATA, d); }],
                 ['content/conservation.json', (d) => { if (d && typeof d === 'object') Object.assign(CONSERVATION_DATA, d); }],
                 ['content/seasons.json', (d) => { if (d && typeof d === 'object') { Object.assign(SEASONS_DATA, d); setSeason('dry'); } }],
-                ['content/visit.json', (d) => { if (d && typeof d === 'object') { Object.assign(EXPLORE_WAYS, d); selectExploreWay(activeExploreWay || 'lodges', false); } }]
+                ['content/visit.json', (d) => {
+                    if (d && typeof d === 'object') {
+                        Object.keys(d).forEach(k => {
+                            const incoming = d[k];
+                            if (!incoming || typeof incoming !== 'object') return;
+                            const base = EXPLORE_WAYS[k] || {};
+                            EXPLORE_WAYS[k] = {
+                                ...base,
+                                ...incoming,
+                                points: Array.isArray(incoming.points) && incoming.points.length ? incoming.points : (base.points || []),
+                                image: incoming.image || base.image || '',
+                                kicker: incoming.kicker || base.kicker || 'Visit the Maasai Mara',
+                                title: incoming.title || base.title || incoming.label || k,
+                                summary: incoming.summary || incoming.subtitle || base.summary || ''
+                            };
+                        });
+                        selectExploreWay(activeExploreWay || 'lodges', false);
+                    }
+                }]
             ];
             for (const [path, apply] of files) {
                 try {
@@ -1700,7 +1726,6 @@ Every property card in the directory below opens a full detail view with coordin
             }
         }
         loadCmsContent();
-
-    </script>
+</script>
 </body>
 </html>
