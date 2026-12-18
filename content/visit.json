@@ -1,0 +1,32 @@
+{
+  "balloon": {
+    "id": "balloon",
+    "label": "Hot Air Balloon Safaris",
+    "title": "Hot Air Balloon Safaris",
+    "summary": "Dawn flights over the plains."
+  },
+  "sundowner": {
+    "id": "sundowner",
+    "label": "Bush Sundowners",
+    "title": "Bush Sundowners",
+    "summary": "Dusk gatherings in approved sites."
+  },
+  "drives": {
+    "id": "drives",
+    "label": "Game Drives",
+    "title": "Game Drives",
+    "summary": "Morning, full-day, and conservancy night drives."
+  },
+  "avitourism": {
+    "id": "avitourism",
+    "label": "Avitourism & Birding",
+    "title": "Avitourism & Birding",
+    "summary": "Raptors, grassland species, and riverine birds."
+  },
+  "lodges": {
+    "id": "lodges",
+    "label": "Camps & Lodges",
+    "title": "Camps & Lodges",
+    "summary": "Riverside camps, lodges, and retreats."
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "home",
+    "label": "Home",
+    "order": 1,
+    "visible": true,
+    "template": "home"
+  },
+  {
+    "id": "landscape",
+    "label": "Landscape",
+    "order": 2,
+    "visible": true,
+    "template": "landscape"
+  },
+  {
+    "id": "wonders",
+    "label": "The Mara Wonders",
+    "order": 3,
+    "visible": true,
+    "template": "wonders"
+  },
+  {
+    "id": "conservation",
+    "label": "Conservation",
+    "order": 4,
+    "visible": true,
+    "template": "conservation"
+  },
+  {
+    "id": "seasons",
+    "label": "Seasons",
+    "order": 5,
+    "visible": true,
+    "template": "seasons"
+  },
+  {
+    "id": "visit",
+    "label": "Visit the Maasai Mara",
+    "order": 6,
+    "visible": true,
+    "template": "visit"
+  }
+]
