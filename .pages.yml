@@ -1,0 +1,35 @@
+media:
+  input: images/uploads
+  output: /images/uploads
+
+content:
+  - name: tabs
+    label: Navigation Tabs
+    type: file
+    path: content/tabs.json
+    format: json
+  - name: wonders
+    label: Mara Wonders
+    type: file
+    path: content/wonders.json
+    format: json
+  - name: conservation
+    label: Conservation
+    type: file
+    path: content/conservation.json
+    format: json
+  - name: seasons
+    label: Seasons
+    type: file
+    path: content/seasons.json
+    format: json
+  - name: visit
+    label: Visit the Maasai Mara
+    type: file
+    path: content/visit.json
+    format: json
+  - name: lodges
+    label: Camps & Lodges
+    type: file
+    path: content/lodges.json
+    format: json
