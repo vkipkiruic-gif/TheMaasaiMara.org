@@ -65,6 +65,58 @@ content:
     type: file
     path: content/tabs.json
     format: json
+    fields: &tab_slots
+      - name: tab_1
+        label: Tab 1 (Home)
+        type: object
+        fields: &tab_fields
+          - name: id
+            label: Tab ID
+            type: string
+          - name: label
+            label: Nav Label
+            type: string
+          - name: order
+            label: Order
+            type: number
+          - name: visible
+            label: Visible
+            type: boolean
+          - name: template
+            label: Template
+            type: string
+          - name: title
+            label: Page Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: heroImage
+            label: Banner Image
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: tab_2
+        label: Tab 2
+        type: object
+        fields: *tab_fields
+      - name: tab_3
+        label: Tab 3
+        type: object
+        fields: *tab_fields
+      - name: tab_4
+        label: Tab 4
+        type: object
+        fields: *tab_fields
+      - name: tab_5
+        label: Tab 5
+        type: object
+        fields: *tab_fields
+      - name: tab_6
+        label: Tab 6
+        type: object
+        fields: *tab_fields
 
   - name: wonders
     label: Mara Wonders
