@@ -8,12 +8,58 @@ content:
     type: file
     path: content/site.json
     format: json
+    fields:
+      - name: heroTitle
+        label: Hero Title
+        type: string
+      - name: heroItalic
+        label: Hero Accent
+        type: string
+      - name: heroSubtitle
+        label: Hero Subtitle
+        type: text
+      - name: heroImage
+        label: Hero Image
+        type: image
 
   - name: tabs
     label: Navigation Tabs
     type: file
     path: content/tabs.json
     format: json
+    fields:
+      - name: tabs
+        label: Tabs
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Tab ID
+            type: string
+          - name: label
+            label: Nav Label
+            type: string
+          - name: order
+            label: Order
+            type: number
+          - name: visible
+            label: Visible
+            type: boolean
+          - name: template
+            label: Template
+            type: string
+          - name: title
+            label: Page Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: heroImage
+            label: Banner Image
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
 
   - name: wonders
     label: Mara Wonders
@@ -24,7 +70,7 @@ content:
       - name: lion
         label: Lion
         type: object
-        fields:
+        fields: &wonder_fields
           - name: id
             label: ID
             type: string
@@ -41,182 +87,165 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
+            label: Image
+            type: image
           - name: body
             label: Body
             type: rich-text
       - name: leopard
         label: Leopard
         type: object
-        fields:
-          - name: id
-            label: ID
-            type: string
-          - name: label
-            label: Label
-            type: string
-          - name: kicker
-            label: Kicker
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
-          - name: body
-            label: Body
-            type: rich-text
+        fields: *wonder_fields
       - name: elephant
         label: Elephant
         type: object
-        fields:
-          - name: id
-            label: ID
-            type: string
-          - name: label
-            label: Label
-            type: string
-          - name: kicker
-            label: Kicker
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
-          - name: body
-            label: Body
-            type: rich-text
+        fields: *wonder_fields
       - name: buffalo
         label: Buffalo
         type: object
-        fields:
-          - name: id
-            label: ID
-            type: string
-          - name: label
-            label: Label
-            type: string
-          - name: kicker
-            label: Kicker
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
-          - name: body
-            label: Body
-            type: rich-text
+        fields: *wonder_fields
       - name: rhino
         label: Black Rhino
         type: object
-        fields:
-          - name: id
-            label: ID
-            type: string
-          - name: label
-            label: Label
-            type: string
-          - name: kicker
-            label: Kicker
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
-          - name: body
-            label: Body
-            type: rich-text
+        fields: *wonder_fields
       - name: cheetah
         label: Cheetah
         type: object
-        fields:
-          - name: id
-            label: ID
-            type: string
-          - name: label
-            label: Label
-            type: string
-          - name: kicker
-            label: Kicker
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
-          - name: body
-            label: Body
-            type: rich-text
+        fields: *wonder_fields
       - name: migration
         label: Great Migration
         type: object
-        fields:
-          - name: id
-            label: ID
-            type: string
-          - name: label
-            label: Label
-            type: string
-          - name: kicker
-            label: Kicker
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
-          - name: body
-            label: Body
-            type: rich-text
+        fields: *wonder_fields
 
   - name: conservation
     label: Conservation
     type: file
     path: content/conservation.json
     format: json
+    fields:
+      - name: tech
+        label: Conservation Technology
+        type: object
+        fields: *wonder_fields
+      - name: rhino
+        label: Rhino Monitoring Teams
+        type: object
+        fields: *wonder_fields
+      - name: conservancies
+        label: Conservancies & Coexistence
+        type: object
+        fields: *wonder_fields
 
   - name: seasons
     label: Seasons
     type: file
     path: content/seasons.json
     format: json
+    fields:
+      - name: dry
+        label: Dry Season
+        type: object
+        fields: &season_fields
+          - name: title
+            label: Title
+            type: string
+          - name: badge
+            label: Badge
+            type: string
+          - name: image
+            label: Image
+            type: image
+          - name: summary
+            label: Summary
+            type: text
+          - name: highlights
+            label: Highlights
+            type: string
+            list: true
+      - name: short
+        label: Short Rains
+        type: object
+        fields: *season_fields
+      - name: green
+        label: Green Season
+        type: object
+        fields: *season_fields
 
   - name: visit
     label: Visit the Maasai Mara
     type: file
     path: content/visit.json
     format: json
+    fields:
+      - name: balloon
+        label: Hot Air Balloon
+        type: object
+        fields: &visit_fields
+          - name: id
+            label: ID
+            type: string
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Image
+            type: image
+          - name: summary
+            label: Summary
+            type: text
+          - name: points
+            label: Key Points
+            type: string
+            list: true
+          - name: body
+            label: Body
+            type: rich-text
+      - name: sundowner
+        label: Bush Sundowners
+        type: object
+        fields: *visit_fields
+      - name: drives
+        label: Game Drives
+        type: object
+        fields: *visit_fields
+      - name: avitourism
+        label: Avitourism & Birding
+        type: object
+        fields: *visit_fields
+      - name: lodges
+        label: Camps & Lodges
+        type: object
+        fields: *visit_fields
 
   - name: lodges
     label: Camps & Lodges
     type: file
     path: content/lodges.json
     format: json
+    fields:
+      - name: lodges
+        label: Properties
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: image
+            label: Photo
+            type: image
+          - name: desc
+            label: Description
+            type: text
+          - name: website
+            label: Website
+            type: string
