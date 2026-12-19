@@ -1,0 +1,11 @@
+{
+  "id": "reports",
+  "label": "Reports",
+  "order": 7,
+  "visible": true,
+  "template": "posts",
+  "title": "Monthly Reports & Highlights",
+  "subtitle": "Field dispatches, patrol summaries, and latest highlights with full reading views.",
+  "heroImage": "",
+  "body": ""
+}

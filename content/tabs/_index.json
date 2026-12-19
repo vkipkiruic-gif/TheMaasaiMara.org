@@ -1,0 +1,12 @@
+{
+  "files": [
+    "01-home.json",
+    "02-landscape.json",
+    "03-wonders.json",
+    "04-conservation.json",
+    "05-seasons.json",
+    "06-visit.json",
+    "07-reports.json",
+    "08-live-cams.json"
+  ]
+}

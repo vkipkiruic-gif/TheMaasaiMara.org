@@ -1,0 +1,11 @@
+{
+  "id": "wonders",
+  "label": "The Mara Wonders",
+  "order": 3,
+  "visible": true,
+  "template": "wonders",
+  "title": "The Mara Wonders",
+  "subtitle": "",
+  "heroImage": "",
+  "body": ""
+}

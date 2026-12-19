@@ -1,0 +1,11 @@
+{
+  "id": "landscape",
+  "label": "Landscape",
+  "order": 2,
+  "visible": true,
+  "template": "landscape",
+  "title": "Landscape",
+  "subtitle": "",
+  "heroImage": "",
+  "body": ""
+}

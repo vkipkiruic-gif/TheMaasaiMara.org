@@ -1,0 +1,11 @@
+{
+  "id": "seasons",
+  "label": "Seasons",
+  "order": 5,
+  "visible": true,
+  "template": "seasons",
+  "title": "Seasons",
+  "subtitle": "",
+  "heroImage": "",
+  "body": ""
+}

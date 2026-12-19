@@ -1,0 +1,11 @@
+{
+  "id": "visit",
+  "label": "Visit the Maasai Mara",
+  "order": 6,
+  "visible": true,
+  "template": "visit",
+  "title": "Visit the Maasai Mara",
+  "subtitle": "",
+  "heroImage": "",
+  "body": ""
+}

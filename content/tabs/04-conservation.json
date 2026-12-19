@@ -1,0 +1,11 @@
+{
+  "id": "conservation",
+  "label": "Conservation",
+  "order": 4,
+  "visible": true,
+  "template": "conservation",
+  "title": "Conservation",
+  "subtitle": "",
+  "heroImage": "",
+  "body": ""
+}
