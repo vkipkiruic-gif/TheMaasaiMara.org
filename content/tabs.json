@@ -1,70 +1,68 @@
 {
-  "items": [
-    {
-      "id": "home",
-      "label": "Home",
-      "order": 1,
-      "visible": true,
-      "template": "home",
-      "title": "Home",
-      "subtitle": "",
-      "heroImage": "",
-      "body": ""
-    },
-    {
-      "id": "landscape",
-      "label": "Landscape",
-      "order": 2,
-      "visible": true,
-      "template": "landscape",
-      "title": "Landscape",
-      "subtitle": "",
-      "heroImage": "",
-      "body": ""
-    },
-    {
-      "id": "wonders",
-      "label": "The Mara Wonders",
-      "order": 3,
-      "visible": true,
-      "template": "wonders",
-      "title": "The Mara Wonders",
-      "subtitle": "",
-      "heroImage": "",
-      "body": ""
-    },
-    {
-      "id": "conservation",
-      "label": "Conservation",
-      "order": 4,
-      "visible": true,
-      "template": "conservation",
-      "title": "Conservation",
-      "subtitle": "",
-      "heroImage": "",
-      "body": ""
-    },
-    {
-      "id": "seasons",
-      "label": "Seasons",
-      "order": 5,
-      "visible": true,
-      "template": "seasons",
-      "title": "Seasons",
-      "subtitle": "",
-      "heroImage": "",
-      "body": ""
-    },
-    {
-      "id": "visit",
-      "label": "Visit the Maasai Mara",
-      "order": 6,
-      "visible": true,
-      "template": "visit",
-      "title": "Visit the Maasai Mara",
-      "subtitle": "",
-      "heroImage": "",
-      "body": ""
-    }
-  ]
+  "tab_1": {
+    "id": "home",
+    "label": "Home",
+    "order": 1,
+    "visible": true,
+    "template": "home",
+    "title": "Home",
+    "subtitle": "",
+    "heroImage": "",
+    "body": ""
+  },
+  "tab_2": {
+    "id": "landscape",
+    "label": "Landscape",
+    "order": 2,
+    "visible": true,
+    "template": "landscape",
+    "title": "Landscape",
+    "subtitle": "",
+    "heroImage": "",
+    "body": ""
+  },
+  "tab_3": {
+    "id": "wonders",
+    "label": "The Mara Wonders",
+    "order": 3,
+    "visible": true,
+    "template": "wonders",
+    "title": "The Mara Wonders",
+    "subtitle": "",
+    "heroImage": "",
+    "body": ""
+  },
+  "tab_4": {
+    "id": "conservation",
+    "label": "Conservation",
+    "order": 4,
+    "visible": true,
+    "template": "conservation",
+    "title": "Conservation",
+    "subtitle": "",
+    "heroImage": "",
+    "body": ""
+  },
+  "tab_5": {
+    "id": "seasons",
+    "label": "Seasons",
+    "order": 5,
+    "visible": true,
+    "template": "seasons",
+    "title": "Seasons",
+    "subtitle": "",
+    "heroImage": "",
+    "body": ""
+  },
+  "tab_6": {
+    "id": "visit",
+    "label": "Visit the Maasai Mara",
+    "order": 6,
+    "visible": true,
+    "template": "visit",
+    "title": "Visit the Maasai Mara",
+    "subtitle": "",
+    "heroImage": "",
+    "body": ""
+  }
 }
