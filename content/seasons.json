@@ -1,0 +1,32 @@
+{
+  "dry": {
+    "title": "Dry Season (June \u2013 October)",
+    "badge": "Peak Migration & River Crossings",
+    "image": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=85",
+    "summary": "Minimal rainfall concentrates wildlife along the Mara, Talek, and Sand rivers.",
+    "highlights": [
+      "Great Wildebeest Migration river crossings",
+      "Clear predator viewing"
+    ]
+  },
+  "short": {
+    "title": "Short Rains (November \u2013 December)",
+    "badge": "Transition & Returning Herds",
+    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85",
+    "summary": "Afternoon showers refresh the plains and migratory birds arrive.",
+    "highlights": [
+      "Dramatic light and fewer crowds",
+      "Early migratory bird arrivals"
+    ]
+  },
+  "green": {
+    "title": "Green Season (January \u2013 May)",
+    "badge": "Emerald Plains & Calving Window",
+    "image": "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1400&q=85",
+    "summary": "Lush grasslands and strong resident predator sightings.",
+    "highlights": [
+      "Vibrant landscapes",
+      "Check road access in April\u2013May"
+    ]
+  }
+}

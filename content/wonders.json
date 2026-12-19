@@ -1,0 +1,65 @@
+{
+  "lion": {
+    "id": "lion",
+    "label": "Lion (Big Five)",
+    "kicker": "The Big Five & Big Cats",
+    "title": "Lion",
+    "subtitle": "Panthera leo \u2014 Pride dynamics, coalitions, and territory across the reserve plains.",
+    "image": "https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Territory & Pride Structure\nOpen black-cotton plains, termite mounds, and marshes support some of East Africa\u2019s most closely studied lion prides.\n\n## Hunting & Ecology\nLions rely on cooperative stalking in tall grass, along luggas, and near waterholes."
+  },
+  "leopard": {
+    "id": "leopard",
+    "label": "Leopard (Big Five)",
+    "kicker": "The Big Five & Big Cats",
+    "title": "Leopard",
+    "subtitle": "Panthera pardus \u2014 Solitary riverine ambush predator of fig, acacia, and wild olive canopies.",
+    "image": "https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Riparian Cover\nSolitary and adaptable, leopards use dense gallery forests along the Mara, Talek, and Sand rivers."
+  },
+  "elephant": {
+    "id": "elephant",
+    "label": "Elephant (Big Five)",
+    "kicker": "The Big Five",
+    "title": "Savanna Elephant",
+    "subtitle": "Loxodonta africana \u2014 Matriarchal herds shaping woodland structure and river corridors.",
+    "image": "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Movement & Seed Dispersal\nFamily herds move between acacia thickets, swamps, and rivers, dispersing seeds across the reserve."
+  },
+  "buffalo": {
+    "id": "buffalo",
+    "label": "Buffalo (Big Five)",
+    "kicker": "The Big Five",
+    "title": "Cape Buffalo",
+    "subtitle": "Syncerus caffer \u2014 Large grazing herds and solitary bulls across floodplains and marshes.",
+    "image": "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Herds & Wallowing Bulls\nLarge herds graze open flats and marsh margins."
+  },
+  "rhino": {
+    "id": "rhino",
+    "label": "Black Rhino (Big Five)",
+    "kicker": "The Big Five",
+    "title": "Black Rhinoceros",
+    "subtitle": "Diceros bicornis \u2014 Critically endangered browser protected in dedicated reserve sectors.",
+    "image": "https://images.unsplash.com/photo-1535338454528-1b22dc2fe6ea?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Conservation & Habitat\nProtected by ranger surveillance\u2014most notably in the Mara Triangle."
+  },
+  "cheetah": {
+    "id": "cheetah",
+    "label": "Cheetah (Big Cats)",
+    "kicker": "The Big Cats",
+    "title": "Cheetah",
+    "subtitle": "Acinonyx jubatus \u2014 Daylight sprinter of open grasslands and elevated termite mounds.",
+    "image": "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Open-Country Hunting\nCheetahs depend on daylight visibility and open grasslands."
+  },
+  "migration": {
+    "id": "migration",
+    "label": "The Great Wildebeest Migration",
+    "kicker": "Annual Ecological Phenomenon",
+    "title": "The Great Wildebeest Migration",
+    "subtitle": "Over 1.5 million blue wildebeest, zebra, and gazelles moving across the Maasai Mara\u2013Serengeti circuit.",
+    "image": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Rainfall & Forage Mechanics\nColumns of wildebeest and zebra enter the reserve between July and October."
+  }
+}

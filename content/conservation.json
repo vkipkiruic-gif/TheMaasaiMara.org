@@ -1,0 +1,29 @@
+{
+  "tech": {
+    "id": "tech",
+    "label": "Conservation Technology",
+    "kicker": "Pillar 01 \u00b7 Field Operations",
+    "title": "Conservation Technology",
+    "subtitle": "Real-time command platforms, camera-trap grids, and telemetry networks.",
+    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1600&q=85",
+    "body": "## EarthRanger Command & Dispatch\nRangers coordinate patrols and corridor monitoring."
+  },
+  "rhino": {
+    "id": "rhino",
+    "label": "Rhino Monitoring Teams",
+    "kicker": "Pillar 02 \u00b7 Sanctuary Protection",
+    "title": "Rhino Monitoring Teams",
+    "subtitle": "Dedicated black rhino surveillance units.",
+    "image": "https://images.unsplash.com/photo-1535338454528-1b22dc2fe6ea?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Individual Identification & Health\nDaily tracking and thicket guarding."
+  },
+  "conservancies": {
+    "id": "conservancies",
+    "label": "Conservancies & Coexistence",
+    "kicker": "Pillar 03 \u00b7 Community Stewardship",
+    "title": "Conservancies & Coexistence",
+    "subtitle": "Community-led conservancies and predator-proof bomas.",
+    "image": "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1600&q=85",
+    "body": "## Predator-Proof Bomas\nProtecting livestock and wildlife corridors."
+  }
+}
