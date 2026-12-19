@@ -1,41 +1,6 @@
 {
-  "brandName": "TheMaasaiMara",
-  "brandTld": ".org",
-  "brandSub": "National Reserve \u00b7 Kenya",
-  "locationTag": "Narok County \u00b7 Southwestern Kenya",
   "heroTitle": "Maasai Mara",
-  "heroItalic": "National Reserve",
-  "heroSubtitle": "Situated in southwestern Kenya along the Tanzanian border, Maasai Mara National Reserve forms the northern crown of the Greater Maasai Mara\u2013Serengeti Ecosystem\u2014an unbroken expanse of volcanic escarpments, black-cotton grasslands, and riverine corridors.",
-  "heroImage": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=2000&q=85",
-  "heroFilmUrl": "https://youtu.be/aT_dxFNZcI8?si=nL7qwMHSZzvoU8IG",
-  "heroFilmEmbed": "https://www.youtube-nocookie.com/embed/aT_dxFNZcI8?si=nL7qwMHSZzvoU8IG",
-  "stats": [
-    {
-      "value": "1,510 km\u00b2",
-      "label": "Reserve Land Mass",
-      "highlight": true
-    },
-    {
-      "value": "\u224825,000 km\u00b2",
-      "label": "Greater Ecosystem",
-      "highlight": false
-    },
-    {
-      "value": "1,500\u20132,100 m",
-      "label": "Elevation Range",
-      "highlight": false
-    },
-    {
-      "value": "Mara & Talek",
-      "label": "Principal River Basins",
-      "highlight": false
-    }
-  ],
-  "aboutKicker": "Geography & Scale",
-  "aboutTitle": "About the Greater Maasai Mara\u2013Serengeti",
-  "aboutItalic": "Ecosystem",
-  "aboutP1": "Located in Narok County in southwestern Kenya\u2014roughly 270 kilometers west of Nairobi\u2014Maasai Mara National Reserve covers approximately 1,510 square kilometers. To the south, its boundary meets Serengeti National Park in Tanzania without a physical fence, forming a single ecological system spanning roughly 25,000 square kilometers.",
-  "aboutP2": "Altitude rises from the central and eastern plains toward the Siria (Oloololo) Escarpment in the west, driving rainfall gradients that govern grass growth, calving cycles, and the clockwise annual circuit of wildebeest, zebra, and Thomson\u2019s gazelle.",
-  "footerLeft": "Maasai Mara National Reserve \u00b7 Narok County, Kenya",
-  "footerRight": "Greater Maasai Mara\u2013Serengeti Ecosystem"
+  "heroItalic": "Maasai Mara National Reserve",
+  "heroSubtitle": "Situated in southwestern Kenya along the Tanzanian border, Maasai Mara National Reserve forms the northern crown of the Greater Maasai Mara–Serengeti Ecosystem—an unbroken expanse of volcanic escarpments, black-cotton grasslands, and riverine corridors.",
+  "heroImage": "/images/uploads/carbets.jpeg"
 }
