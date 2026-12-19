@@ -1,8 +1,6 @@
 media:
   input: images/uploads
   output: /images/uploads
-  categories: [image]
-  rename: safe
 
 content:
   - name: site
@@ -10,58 +8,12 @@ content:
     type: file
     path: content/site.json
     format: json
-    fields:
-      - name: heroTitle
-        label: Hero Title
-        type: string
-      - name: heroItalic
-        label: Hero Accent
-        type: string
-      - name: heroSubtitle
-        label: Hero Subtitle
-        type: text
-      - name: heroImage
-        label: Hero Image
-        type: image
 
   - name: tabs
-    label: Navigation Tabs & Custom Pages
+    label: Navigation Tabs
     type: file
     path: content/tabs.json
     format: json
-    fields:
-      - name: items
-        label: Tabs
-        type: object
-        list: true
-        fields:
-          - name: id
-            label: Tab ID (no spaces)
-            type: string
-            required: true
-          - name: label
-            label: Nav Label
-            type: string
-            required: true
-          - name: order
-            label: Order
-            type: number
-          - name: visible
-            label: Show in Top Nav
-            type: boolean
-            default: true
-          - name: title
-            label: Page Heading (for new tabs)
-            type: string
-          - name: subtitle
-            label: Page Subtitle
-            type: text
-          - name: heroImage
-            label: Page Banner Image
-            type: image
-          - name: body
-            label: Page Body
-            type: rich-text
 
   - name: wonders
     label: Mara Wonders
@@ -73,6 +25,9 @@ content:
         label: Lion
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -86,8 +41,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -95,6 +50,9 @@ content:
         label: Leopard
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -108,8 +66,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -117,6 +75,9 @@ content:
         label: Elephant
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -130,8 +91,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -139,6 +100,9 @@ content:
         label: Buffalo
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -152,8 +116,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -161,6 +125,9 @@ content:
         label: Black Rhino
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -174,8 +141,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -183,6 +150,9 @@ content:
         label: Cheetah
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -196,8 +166,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -205,6 +175,9 @@ content:
         label: Great Migration
         type: object
         fields:
+          - name: id
+            label: ID
+            type: string
           - name: label
             label: Label
             type: string
@@ -218,8 +191,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
