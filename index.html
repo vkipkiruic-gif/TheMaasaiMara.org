@@ -104,20 +104,21 @@
     <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-obsidian/90 backdrop-blur-md border-b border-ivory/10">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <button onclick="switchTab('home')" class="flex items-center gap-3 group shrink-0 text-left">
-                <div class="w-9 h-9 rounded-full border border-amber/70 flex items-center justify-center bg-obsidian/60 group-hover:border-amber transition-colors">
-                    <svg class="w-4 h-4 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <div class="w-9 h-9 rounded-full border border-amber/70 flex items-center justify-center bg-obsidian/60 group-hover:border-amber transition-colors overflow-hidden">
+                    <img class="brand-logo-img hidden w-full h-full object-cover" alt="Site Logo">
+                    <svg class="brand-logo-svg w-4 h-4 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="4"/>
                         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
                     </svg>
                 </div>
                 <div class="flex flex-col leading-none">
-                    <span class="font-editorial text-2xl sm:text-3xl tracking-[0.02em] font-semibold text-ivory">TheMaasaiMara<span class="text-amber">.org</span></span>
-                    <span class="text-[9px] uppercase tracking-[0.26em] text-ivory/60 mt-0.5">National Reserve &middot; Kenya</span>
+                    <span class="brand-title font-editorial text-2xl sm:text-3xl tracking-[0.02em] font-semibold text-ivory">TheMaasaiMara<span class="text-amber">.org</span></span>
+                    <span class="brand-sub text-[9px] uppercase tracking-[0.26em] text-ivory/60 mt-0.5">National Reserve &middot; Kenya</span>
                 </div>
             </button>
 
             <!-- Independent Top-Level Tabs -->
-            <nav id="desktopNav" class="hidden xl:flex items-center gap-6 text-[11px] tracking-[0.15em] uppercase text-ivory/80 font-medium">
+            <nav id="desktopNav" class="hidden xl:flex items-center gap-3.5 text-[10px] tracking-[0.13em] uppercase text-ivory/80 font-medium whitespace-nowrap">
                 <button data-tab="home" onclick="switchTab('home')" class="nav-tab-btn py-1 border-b-2 border-transparent hover:text-amber transition-colors">Home</button>
                 <button data-tab="landscape" onclick="switchTab('landscape')" class="nav-tab-btn py-1 border-b-2 border-transparent hover:text-amber transition-colors">Landscape</button>
                 <button data-tab="wonders" onclick="switchTab('wonders')" class="nav-tab-btn py-1 border-b-2 border-transparent hover:text-amber transition-colors">The Mara Wonders</button>
@@ -1735,13 +1736,31 @@ Every property card in the directory below opens a full detail view with coordin
             const titleEl = document.querySelector('.brand-title, .site-logo-text, [data-brand-title]');
             const subEl = document.querySelector('.brand-sub, .site-logo-sub, [data-brand-sub]');
             const imgEl = document.querySelector('.brand-logo-img, [data-brand-logo]');
+            const svgEl = document.querySelector('.brand-logo-svg');
             if (d.brandName && titleEl) {
-                titleEl.innerHTML = `${d.brandName}<span>${d.brandTld || '.org'}</span>`;
+                titleEl.innerHTML = `${escapeHtml(d.brandName)}<span class="text-amber">${escapeHtml(d.brandTld || '.org')}</span>`;
             }
             if (d.brandSub && subEl) subEl.textContent = d.brandSub;
             if (d.logoImage && imgEl) {
                 imgEl.src = d.logoImage;
-                imgEl.style.display = '';
+                imgEl.classList.remove('hidden');
+                imgEl.style.display = 'block';
+                if (svgEl) svgEl.classList.add('hidden');
+            }
+            if (d.footer && typeof d.footer === 'object') {
+                const footerWrap = document.querySelector('footer .max-w-7xl');
+                if (footerWrap) {
+                    const leftText = d.footer.tagline || d.footer.copyright || 'Maasai Mara National Reserve · Narok County, Kenya';
+                    const rightText = d.footer.contactEmail ? `${d.footer.copyright || ''} · ${d.footer.contactEmail}` : (d.footer.copyright || 'Greater Maasai Mara–Serengeti Ecosystem');
+                    const linksHtml = Array.isArray(d.footer.links) && d.footer.links.length
+                        ? `<div class="flex flex-wrap gap-4">${d.footer.links.map(l => `<a href="${escapeHtml(l.url || '#')}" class="hover:text-amber transition-colors">${escapeHtml(l.label || '')}</a>`).join('')}</div>`
+                        : '';
+                    footerWrap.innerHTML = `
+                        <p>${escapeHtml(leftText)}</p>
+                        ${linksHtml}
+                        <p>${escapeHtml(rightText)}</p>
+                    `;
+                }
             }
         }
 
@@ -1786,8 +1805,9 @@ Every property card in the directory below opens a full detail view with coordin
         function applyHomeTabOverrides(tabObj) {
             if (!tabObj || typeof tabObj !== 'object') return;
             const h1 = document.querySelector('#tab-home h1');
-            if (h1 && tabObj.title) {
-                h1.textContent = tabObj.title;
+            const customTitle = (tabObj.heroTitle || (tabObj.title && tabObj.title.trim().toLowerCase() !== 'home' ? tabObj.title : '')).trim();
+            if (h1 && customTitle) {
+                h1.textContent = customTitle;
             }
             const sub = document.querySelector('#tab-home h1 + p');
             if (sub && tabObj.subtitle) {
