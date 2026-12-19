@@ -22,7 +22,7 @@ content:
         type: text
       - name: heroImage
         label: Hero Image
-        type: string
+        type: image
 
   - name: tabs
     label: Navigation Tabs
@@ -56,8 +56,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
+            label: Photo
+            type: image
           - name: body
             label: Body
             type: rich-text
@@ -122,8 +122,8 @@ content:
             label: Badge
             type: string
           - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
+            label: Photo
+            type: image
           - name: summary
             label: Summary
             type: text
@@ -166,8 +166,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo Path or /images/uploads/... URL
-            type: string
+            label: Photo
+            type: image
           - name: summary
             label: Summary
             type: text
