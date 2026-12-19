@@ -1772,7 +1772,10 @@ Every property card in the directory below opens a full detail view with coordin
                     if (sub && d.heroSubtitle) sub.textContent = d.heroSubtitle;
                 }],
                 ['content/tabs.json', (d) => {
-                    const list = unwrapCmsList(d);
+                    let list = unwrapCmsList(d);
+                    if (!list.length && d && typeof d === 'object') {
+                        list = Object.values(d).filter(v => v && typeof v === 'object' && v.id);
+                    }
                     if (!list.length) return;
                     CMS_TABS = list;
                     const visibleTabs = list.filter(t => t && t.visible !== false).sort((a,b) => (a.order||99)-(b.order||99));
@@ -1781,12 +1784,6 @@ Every property card in the directory below opens a full detail view with coordin
                         if (nav) {
                             nav.innerHTML = visibleTabs.map(t => `<button data-tab="${escapeHtml(t.id)}" onclick="switchTab('${escapeHtml(t.id)}')" class="nav-tab-btn py-1 border-b-2 border-transparent hover:text-amber transition-colors">${escapeHtml(t.label)}</button>`).join('');
                         }
-                    }
-                }],
-                ['content/lodges.json', (d) => {
-                    if (Array.isArray(d) && d.length) {
-                        lodgesData.splice(0, lodgesData.length, ...d);
-                        renderLodges();
                     }
                 }],
                 ['content/wonders.json', (d) => { if (d && typeof d === 'object') Object.assign(WONDERS_DATA, d); }],
@@ -1819,6 +1816,13 @@ Every property card in the directory below opens a full detail view with coordin
                 } catch (_) { /* keep inline fallback for local file:// previews */ }
             }
         }
+        (async () => {
+            const folderLodges = await loadLodgesCollection();
+            if (folderLodges && folderLodges.length && typeof lodgesData !== 'undefined') {
+                lodgesData.splice(0, lodgesData.length, ...folderLodges);
+                if (typeof renderLodges === 'function') renderLodges();
+            }
+        })();
         loadCmsContent();
 </script>
 </body>
