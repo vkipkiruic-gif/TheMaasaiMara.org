@@ -1,6 +1,8 @@
 media:
   input: images/uploads
   output: /images/uploads
+  categories: [image]
+  rename: safe
 
 content:
   - name: site
@@ -20,46 +22,13 @@ content:
         type: text
       - name: heroImage
         label: Hero Image
-        type: image
+        type: string
 
   - name: tabs
     label: Navigation Tabs
     type: file
     path: content/tabs.json
     format: json
-    fields:
-      - name: tabs
-        label: Tabs
-        type: object
-        list: true
-        fields:
-          - name: id
-            label: Tab ID
-            type: string
-          - name: label
-            label: Nav Label
-            type: string
-          - name: order
-            label: Order
-            type: number
-          - name: visible
-            label: Visible
-            type: boolean
-          - name: template
-            label: Template
-            type: string
-          - name: title
-            label: Page Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: heroImage
-            label: Banner Image
-            type: image
-          - name: body
-            label: Body
-            type: rich-text
 
   - name: wonders
     label: Mara Wonders
@@ -87,8 +56,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Image
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -153,8 +122,8 @@ content:
             label: Badge
             type: string
           - name: image
-            label: Image
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: summary
             label: Summary
             type: text
@@ -197,8 +166,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Image
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: summary
             label: Summary
             type: text
@@ -231,21 +200,3 @@ content:
     type: file
     path: content/lodges.json
     format: json
-    fields:
-      - name: lodges
-        label: Properties
-        type: object
-        list: true
-        fields:
-          - name: name
-            label: Name
-            type: string
-          - name: image
-            label: Photo
-            type: image
-          - name: desc
-            label: Description
-            type: text
-          - name: website
-            label: Website
-            type: string
