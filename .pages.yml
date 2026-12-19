@@ -6,11 +6,23 @@ media:
 
 content:
   - name: site
-    label: Site Settings & Hero
+    label: Site Settings, Logo, Hero & Footer
     type: file
     path: content/site.json
     format: json
     fields:
+      - name: brandName
+        label: Brand Name
+        type: string
+      - name: brandTld
+        label: Brand Suffix (e.g. .org)
+        type: string
+      - name: brandSub
+        label: Brand Tagline
+        type: string
+      - name: logoImage
+        label: Custom Logo Image
+        type: string
       - name: heroTitle
         label: Hero Title
         type: string
@@ -22,7 +34,31 @@ content:
         type: text
       - name: heroImage
         label: Hero Image
-        type: image
+        type: string
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: tagline
+            label: Footer Tagline
+            type: text
+          - name: copyright
+            label: Copyright Line
+            type: string
+          - name: contactEmail
+            label: Contact Email
+            type: string
+          - name: links
+            label: Footer Links
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Link Label
+                type: string
+              - name: url
+                label: Link URL
+                type: string
 
   - name: tabs
     label: Navigation Tabs
@@ -56,8 +92,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: body
             label: Body
             type: rich-text
@@ -122,8 +158,8 @@ content:
             label: Badge
             type: string
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: summary
             label: Summary
             type: text
@@ -166,8 +202,8 @@ content:
             label: Subtitle
             type: text
           - name: image
-            label: Photo
-            type: image
+            label: Photo Path or /images/uploads/... URL
+            type: string
           - name: summary
             label: Summary
             type: text
@@ -197,6 +233,34 @@ content:
 
   - name: lodges
     label: Camps & Lodges
-    type: file
-    path: content/lodges.json
+    type: collection
+    path: content/lodges
     format: json
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+      - name: name
+        label: Name
+        type: string
+      - name: category
+        label: Category
+        type: string
+      - name: sector
+        label: Sector
+        type: string
+      - name: lat
+        label: Latitude
+        type: number
+      - name: lon
+        label: Longitude
+        type: number
+      - name: image
+        label: Photo Path or /images/uploads/... URL
+        type: string
+      - name: website
+        label: Website URL
+        type: string
+      - name: desc
+        label: Description
+        type: text
