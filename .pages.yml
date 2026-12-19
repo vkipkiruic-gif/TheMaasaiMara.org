@@ -62,61 +62,85 @@ content:
 
   - name: tabs
     label: Navigation Tabs
-    type: file
-    path: content/tabs.json
+    type: collection
+    path: content/tabs
     format: json
-    fields: &tab_slots
-      - name: tab_1
-        label: Tab 1 (Home)
+    fields:
+      - name: id
+        label: Tab ID (e.g. home, reports, live-cams)
+        type: string
+      - name: label
+        label: Nav Label
+        type: string
+      - name: order
+        label: Order
+        type: number
+      - name: visible
+        label: Visible
+        type: boolean
+      - name: template
+        label: Template (home, landscape, wonders, conservation, seasons, visit, cameras, posts, custom)
+        type: string
+      - name: title
+        label: Page Title
+        type: string
+      - name: subtitle
+        label: Subtitle / Abstract
+        type: text
+      - name: heroImage
+        label: Banner / Screenshot
+        type: image
+      - name: body
+        label: Body
+        type: rich-text
+      - name: cameras
+        label: Live Cameras (for cameras template)
         type: object
-        fields: &tab_fields
-          - name: id
-            label: Tab ID
+        list: true
+        fields:
+          - name: name
+            label: Camera Name
             type: string
-          - name: label
-            label: Nav Label
+          - name: location
+            label: Location
             type: string
-          - name: order
-            label: Order
-            type: number
-          - name: visible
-            label: Visible
-            type: boolean
-          - name: template
-            label: Template
+          - name: youtubeUrl
+            label: YouTube URL
             type: string
-          - name: title
-            label: Page Title
-            type: string
-          - name: subtitle
-            label: Subtitle
-            type: text
-          - name: heroImage
-            label: Banner Image
+          - name: image
+            label: Screenshot / Thumbnail
             type: image
-          - name: body
-            label: Body
-            type: rich-text
-      - name: tab_2
-        label: Tab 2
-        type: object
-        fields: *tab_fields
-      - name: tab_3
-        label: Tab 3
-        type: object
-        fields: *tab_fields
-      - name: tab_4
-        label: Tab 4
-        type: object
-        fields: *tab_fields
-      - name: tab_5
-        label: Tab 5
-        type: object
-        fields: *tab_fields
-      - name: tab_6
-        label: Tab 6
-        type: object
-        fields: *tab_fields
+          - name: note
+            label: Note
+            type: string
+
+  - name: posts
+    label: Monthly Reports & Highlights
+    type: collection
+    path: content/posts
+    format: json
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+      - name: title
+        label: Title
+        type: string
+      - name: category
+        label: Category (Monthly Report, Highlight, Dispatch)
+        type: string
+      - name: date
+        label: Date (YYYY-MM-DD)
+        type: string
+      - name: image
+        label: Cover Photo / Screenshot
+        type: image
+      - name: abstract
+        label: Short Abstract
+        type: text
+      - name: body
+        label: Full Article / Report
+        type: rich-text
 
   - name: wonders
     label: Mara Wonders
