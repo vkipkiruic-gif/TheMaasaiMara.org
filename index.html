@@ -173,11 +173,11 @@
                             Situated in southwestern Kenya along the Tanzanian border, Maasai Mara National Reserve forms the northern crown of the Greater Maasai Mara–Serengeti Ecosystem—an unbroken expanse of volcanic escarpments, black-cotton grasslands, and riverine corridors.
                         </p>
                         <div class="mt-9 flex flex-wrap items-center gap-4">
-                            <button onclick="switchTab('wonders')" class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-amber text-obsidian font-semibold text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-terracotta/25">
+                            <button onclick="switchTab('wonders')" data-cms="hero-cta-primary" class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-amber text-obsidian font-semibold text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-terracotta/25">
                                 Explore The Mara Wonders
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
-                            <button onclick="openReader('ecosystem-overview')" class="inline-flex items-center gap-2.5 border border-ivory/35 hover:border-amber bg-obsidian/45 backdrop-blur-sm text-ivory font-medium text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300">
+                            <button onclick="openReader('ecosystem-overview')" data-cms="hero-cta-secondary" class="inline-flex items-center gap-2.5 border border-ivory/35 hover:border-amber bg-obsidian/45 backdrop-blur-sm text-ivory font-medium text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300">
                                 Ecosystem Dossier
                             </button>
                             <a href="https://youtu.be/aT_dxFNZcI8?si=nL7qwMHSZzvoU8IG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-amber/50 hover:border-amber bg-obsidian/55 backdrop-blur-sm text-amber font-medium text-xs uppercase tracking-[0.16em] px-6 py-4 rounded-full transition-all duration-300">
@@ -595,7 +595,7 @@
                         <span class="absolute bottom-3 left-3 right-3 font-editorial text-lg text-ivory leading-tight">Leopard Tortoise</span>
                     </button>
                     <button onclick="openWonderReader('reptiles-amphibians')" class="akagera-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden border border-ivory/20 text-left sm:-translate-y-4 img-fallback-savanna">
-                        <img src="https://images.unsplash.com/photo-1535338454528-1b22dc2fe6ea?auto=format&fit=crop&w=800&q=85" alt="Rock Python" class="w-full h-full object-cover img-zoom" onerror="this.style.opacity='0'">
+                        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=85" alt="Rock Python" class="w-full h-full object-cover img-zoom" onerror="this.style.opacity='0'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
                         <span class="absolute bottom-3 left-3 right-3 font-editorial text-xl text-ivory">Rock Python</span>
                     </button>
@@ -1988,9 +1988,110 @@ Every property card in the directory below opens a full detail view with coordin
             }
         }
 
+
+        function applyFullCmsOverrides(site) {
+            if (!site || typeof site !== 'object') return;
+            applyBrandFromSite(site);
+
+            // Hero kicker, title, italic, subtitle, image, video, CTAs
+            const kickerEl = document.querySelector('#tab-home .text-amber.font-medium');
+            if (kickerEl && site.heroKicker) kickerEl.textContent = site.heroKicker;
+
+            const h1 = document.querySelector('#tab-home h1');
+            if (h1 && site.heroTitle) {
+                h1.innerHTML = `${escapeHtml(site.heroTitle)} <span class="italic text-amber">${escapeHtml(site.heroItalic || '')}</span>`;
+            }
+            const sub = document.querySelector('#tab-home h1 + p');
+            if (sub && site.heroSubtitle) sub.textContent = site.heroSubtitle;
+
+            if (site.heroImage) {
+                const heroImg = document.querySelector('#tab-home section img.hero-bg-anim');
+                if (heroImg) { heroImg.src = site.heroImage; heroImg.style.opacity = '1'; }
+            }
+            if (site.heroVideoUrl) {
+                const vidId = getYouTubeId(site.heroVideoUrl);
+                const iframe = document.querySelector('#tab-home iframe');
+                if (iframe && vidId) iframe.src = `https://www.youtube-nocookie.com/embed/${vidId}`;
+                const ytLink = document.querySelector('#tab-home a[href*="youtu"]');
+                if (ytLink) ytLink.href = site.heroVideoUrl;
+            }
+            const cta1 = document.querySelector('[data-cms="hero-cta-primary"]');
+            if (cta1 && site.heroCtaLabel) cta1.firstChild.textContent = site.heroCtaLabel + ' ';
+            const cta2 = document.querySelector('[data-cms="hero-cta-secondary"]');
+            if (cta2 && site.heroSecondaryCtaLabel) cta2.textContent = site.heroSecondaryCtaLabel;
+
+            // Hero stats strip (4 items)
+            if (Array.isArray(site.heroStats) && site.heroStats.length) {
+                const statCols = document.querySelectorAll('#tab-home .border-t.border-ivory\/10 .grid > div');
+                site.heroStats.slice(0, statCols.length).forEach((st, i) => {
+                    const spans = statCols[i].querySelectorAll('span');
+                    if (spans[0] && st.value) spans[0].textContent = st.value;
+                    if (spans[1] && st.label) spans[1].textContent = st.label;
+                });
+            }
+
+            // Home 3 staggered cards
+            if (Array.isArray(site.homeCards) && site.homeCards.length) {
+                const btns = document.querySelectorAll('#tab-home .grid-cols-3 > button');
+                site.homeCards.slice(0, btns.length).forEach((card, i) => {
+                    const img = btns[i].querySelector('img');
+                    const lbl = btns[i].querySelector('span');
+                    if (img && card.image) { img.src = card.image; img.style.opacity = '1'; }
+                    if (lbl && card.label) lbl.textContent = card.label;
+                    if (card.targetId) btns[i].setAttribute('onclick', `openWonderReader('${escapeHtml(card.targetId)}')`);
+                });
+            }
+
+            // Mara Wonders strips (titles, subtitles, and all 30 cards)
+            const wonderSections = document.querySelectorAll('#tab-wonders > section');
+            if (Array.isArray(site.wonderStrips) && site.wonderStrips.length) {
+                site.wonderStrips.slice(0, wonderSections.length).forEach((strip, i) => {
+                    const sec = wonderSections[i];
+                    const h2 = sec.querySelector('h2');
+                    const p = sec.querySelector('p');
+                    if (h2 && strip.title) h2.innerHTML = strip.title;
+                    if (p && strip.subtitle) p.textContent = strip.subtitle;
+                    if (Array.isArray(strip.cards)) {
+                        const btns = sec.querySelectorAll('button.akagera-card');
+                        strip.cards.slice(0, btns.length).forEach((c, j) => {
+                            const img = btns[j].querySelector('img');
+                            const lbl = btns[j].querySelector('span');
+                            if (img && c.image) { img.src = c.image; img.style.opacity = '1'; }
+                            if (lbl && c.label) lbl.textContent = c.label;
+                            if (c.targetId) btns[j].setAttribute('onclick', `openWonderReader('${escapeHtml(c.targetId)}')`);
+                        });
+                    }
+                });
+            }
+
+            // Conservation cards (3 cards)
+            if (Array.isArray(site.conservationCards) && site.conservationCards.length) {
+                const arts = document.querySelectorAll('#tab-conservation article');
+                site.conservationCards.slice(0, arts.length).forEach((c, i) => {
+                    const img = arts[i].querySelector('img');
+                    const h3 = arts[i].querySelector('h3');
+                    const p = arts[i].querySelector('p');
+                    if (img && c.image) { img.src = c.image; img.style.opacity = '1'; }
+                    if (h3 && c.title) h3.textContent = c.title;
+                    if (p && c.desc) p.textContent = c.desc;
+                });
+            }
+
+            // Visit 5 cards
+            if (Array.isArray(site.visitCards) && site.visitCards.length) {
+                const btns = document.querySelectorAll('#tab-visit .explore-card');
+                site.visitCards.slice(0, btns.length).forEach((c, i) => {
+                    const img = btns[i].querySelector('img');
+                    const lbl = btns[i].querySelector('span');
+                    if (img && c.image) { img.src = c.image; img.style.opacity = '1'; }
+                    if (lbl && c.label) lbl.textContent = c.label;
+                });
+            }
+        }
+
         async function loadCmsContent() {
             const files = [
-                ['content/site.json', (d) => { applyBrandFromSite(d);
+                ['content/site.json', (d) => { applyFullCmsOverrides(d);
                     if (!d || typeof d !== 'object') return;
                     const h1 = document.querySelector('#tab-home h1');
                     if (h1 && d.heroTitle) {
