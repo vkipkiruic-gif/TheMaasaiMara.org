@@ -1,33 +1,247 @@
 media:
   input: images/uploads
   output: /images/uploads
+  categories: [image]
+  rename: safe
 
 content:
+  - name: site
+    label: Site Settings & Hero
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: heroTitle
+        label: Hero Title
+        type: string
+      - name: heroItalic
+        label: Hero Accent
+        type: string
+      - name: heroSubtitle
+        label: Hero Subtitle
+        type: text
+      - name: heroImage
+        label: Hero Image
+        type: image
+
   - name: tabs
-    label: Navigation Tabs
+    label: Navigation Tabs & Custom Pages
     type: file
     path: content/tabs.json
     format: json
+    fields:
+      - name: items
+        label: Tabs
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Tab ID (no spaces)
+            type: string
+            required: true
+          - name: label
+            label: Nav Label
+            type: string
+            required: true
+          - name: order
+            label: Order
+            type: number
+          - name: visible
+            label: Show in Top Nav
+            type: boolean
+            default: true
+          - name: title
+            label: Page Heading (for new tabs)
+            type: string
+          - name: subtitle
+            label: Page Subtitle
+            type: text
+          - name: heroImage
+            label: Page Banner Image
+            type: image
+          - name: body
+            label: Page Body
+            type: rich-text
+
   - name: wonders
     label: Mara Wonders
     type: file
     path: content/wonders.json
     format: json
+    fields:
+      - name: lion
+        label: Lion
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: leopard
+        label: Leopard
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: elephant
+        label: Elephant
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: buffalo
+        label: Buffalo
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: rhino
+        label: Black Rhino
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: cheetah
+        label: Cheetah
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+      - name: migration
+        label: Great Migration
+        type: object
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: body
+            label: Body
+            type: rich-text
+
   - name: conservation
     label: Conservation
     type: file
     path: content/conservation.json
     format: json
+
   - name: seasons
     label: Seasons
     type: file
     path: content/seasons.json
     format: json
+
   - name: visit
     label: Visit the Maasai Mara
     type: file
     path: content/visit.json
     format: json
+
   - name: lodges
     label: Camps & Lodges
     type: file
