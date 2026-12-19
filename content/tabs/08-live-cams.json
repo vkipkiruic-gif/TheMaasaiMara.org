@@ -4,23 +4,19 @@
   "order": 8,
   "visible": true,
   "template": "cameras",
-  "title": "Live from the Mara Triangle",
+  "title": "Live from the Maasai Mara",
   "subtitle": "YouTube live feeds and screenshots from key river and crossing points.",
-  "heroImage": "",
-  "body": "",
   "cameras": [
     {
       "name": "Fig Tree Cam",
       "location": "Mara River / Talek",
       "youtubeUrl": "https://www.youtube.com/watch?v=aT_dxFNZcI8",
-      "image": "",
       "note": "Canopy and bank monitoring"
     },
     {
       "name": "Main Crossing Cam",
       "location": "Crossing Bottleneck",
       "youtubeUrl": "https://www.youtube.com/watch?v=aT_dxFNZcI8",
-      "image": "",
       "note": "Seasonal herd crossing feed"
     }
   ]
