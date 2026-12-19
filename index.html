@@ -1726,9 +1726,43 @@ Every property card in the directory below opens a full detail view with coordin
             return [];
         }
 
+        
+        function applyBrandFromSite(d) {
+            if (!d || typeof d !== 'object') return;
+            const titleEl = document.querySelector('.brand-title, .site-logo-text, [data-brand-title]');
+            const subEl = document.querySelector('.brand-sub, .site-logo-sub, [data-brand-sub]');
+            const imgEl = document.querySelector('.brand-logo-img, [data-brand-logo]');
+            if (d.brandName && titleEl) {
+                titleEl.innerHTML = `${d.brandName}<span>${d.brandTld || '.org'}</span>`;
+            }
+            if (d.brandSub && subEl) subEl.textContent = d.brandSub;
+            if (d.logoImage && imgEl) {
+                imgEl.src = d.logoImage;
+                imgEl.style.display = '';
+            }
+        }
+
+        
+        async function loadLodgesCollection() {
+            try {
+                const res = await fetch('content/lodges/_index.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return null;
+                const idx = await res.json();
+                if (!idx || !Array.isArray(idx.files) || !idx.files.length) return null;
+                const items = await Promise.all(idx.files.map(async (f) => {
+                    const r = await fetch('content/lodges/' + f + '?v=' + Date.now(), { cache: 'no-store' });
+                    return r.ok ? r.json() : null;
+                }));
+                const valid = items.filter(Boolean);
+                return valid.length ? valid : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
         async function loadCmsContent() {
             const files = [
-                ['content/site.json', (d) => {
+                ['content/site.json', (d) => { applyBrandFromSite(d);
                     if (!d || typeof d !== 'object') return;
                     const h1 = document.querySelector('#tab-home h1');
                     if (h1 && d.heroTitle) {

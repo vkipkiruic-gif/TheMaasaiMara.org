@@ -1,6 +1,5 @@
-# Maasai Mara v21 (Pages CMS Form-Ready + WebP Workflow)
+# Maasai Mara v22 (Folder Collection Lodges + Logo Controls)
 
-- `content/tabs.json` and `content/lodges.json` are wrapped in `{"items": [...]}` so Pages CMS renders form lists without crashing.
-- `index.html` unwraps `items` automatically while staying backward-compatible with plain arrays.
-- `.github/workflows/webp-uploads.yml` converts new JPG/PNG uploads in `images/uploads/` into `.webp` with `[skip ci]` loop protection.
-- Once legacy Unsplash URLs are migrated to `/images/uploads/*.webp`, you can switch `image` fields in `.pages.yml` from `string` to `image` for visual pickers.
+- Split `content/lodges.json` into `193` individual files under `content/lodges/*.json` (plus `content/lodges/_index.json`) so Pages CMS renders a collection UI instead of a giant raw JSON blob.
+- Added `brandName`, `brandTld`, `brandSub`, and `logoImage` to `content/site.json` and `.pages.yml`.
+- Note: Admin -> Configuration in Pages CMS is always YAML code; keep editors inside Content and Media.
