@@ -910,7 +910,10 @@
             const activeHighlight = (isBuiltIn || customTabObj) ? tabName : 'home';
 
             if (effectiveView === 'custom') {
-                renderCustomTab(customTabObj);
+                const tpl = (customTabObj && customTabObj.template) || 'custom';
+                if (tpl === 'cameras') renderCamerasView(customTabObj);
+                else if (tpl === 'posts') renderPostsView(customTabObj);
+                else renderCustomTab(customTabObj);
             }
 
             const allViews = [...TAB_IDS, 'custom'];
@@ -1760,6 +1763,211 @@ Every property card in the directory below opens a full detail view with coordin
             }
         }
 
+
+        const TAB_TEMPLATES = {
+            home: { label: 'Home', desc: 'Hero banner, intro copy, film & featured cards' },
+            landscape: { label: 'Landscape', desc: 'Ecosystem & river corridor cards' },
+            wonders: { label: 'Mara Wonders', desc: '5-card wildlife strips' },
+            conservation: { label: 'Conservation', desc: '3 conservation pillars' },
+            seasons: { label: 'Seasons', desc: 'Dry / Short Rains / Green Season switcher' },
+            visit: { label: 'Visit the Mara', desc: '5 ways to explore + lodges directory' },
+            cameras: { label: 'Live Cameras', desc: 'YouTube live feeds & screenshots' },
+            posts: { label: 'Reports & Highlights', desc: 'Monthly reports & field articles' },
+            custom: { label: 'Custom Page', desc: 'Photo, abstract & full reading page' }
+        };
+        let CMS_POSTS = [];
+
+        function getYouTubeId(url) {
+            if (!url) return '';
+            const m = String(url).match(/(?:youtu\.be\/|v=|embed\/|live\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+            return m ? m[1] : '';
+        }
+
+        function applyHomeTabOverrides(tabObj) {
+            if (!tabObj || typeof tabObj !== 'object') return;
+            const h1 = document.querySelector('#tab-home h1');
+            if (h1 && tabObj.title) {
+                h1.textContent = tabObj.title;
+            }
+            const sub = document.querySelector('#tab-home h1 + p');
+            if (sub && tabObj.subtitle) {
+                sub.textContent = tabObj.subtitle;
+            }
+            if (tabObj.heroImage) {
+                const heroImg = document.querySelector('#tab-home section img.hero-bg-anim');
+                if (heroImg) {
+                    heroImg.src = tabObj.heroImage;
+                    heroImg.style.opacity = '1';
+                }
+            }
+        }
+
+        function renderCamerasView(tabObj) {
+            const box = document.getElementById('customTabContent');
+            if (!box) return;
+            const title = (tabObj && (tabObj.title || tabObj.label)) || 'Live Cameras';
+            const subtitle = (tabObj && tabObj.subtitle) || 'Live streams and field screenshots across the Mara Triangle and reserve corridors.';
+            const cams = Array.isArray(tabObj && tabObj.cameras) && tabObj.cameras.length ? tabObj.cameras : [
+                {
+                    name: 'Fig Tree Cam',
+                    location: 'Mara River / Talek',
+                    youtubeUrl: 'https://www.youtube.com/watch?v=aT_dxFNZcI8',
+                    image: tabObj && tabObj.heroImage ? tabObj.heroImage : 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=85',
+                    note: 'Riverbank & canopy watch'
+                },
+                {
+                    name: 'Main Crossing Cam',
+                    location: 'Crossing Bottleneck',
+                    youtubeUrl: 'https://www.youtube.com/watch?v=aT_dxFNZcI8',
+                    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85',
+                    note: 'Seasonal herd movement feed'
+                }
+            ];
+            box.innerHTML = `
+                <div class="space-y-10">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.28em] text-terracotta font-semibold">Live Feeds</span>
+                        <h1 class="font-editorial text-4xl sm:text-6xl font-medium mt-2">${escapeHtml(title)}</h1>
+                        <p class="text-obsidian/75 text-base mt-3 max-w-3xl">${escapeHtml(subtitle)}</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        ${cams.map(c => {
+                            const vid = getYouTubeId(c.youtubeUrl);
+                            const thumb = c.image || (vid ? `https://img.youtube.com/vi/${vid}/hqdefault.jpg` : '');
+                            return `
+                                <article class="bg-ivory border border-obsidian/15 rounded-3xl overflow-hidden shadow-md">
+                                    <div class="relative aspect-video bg-obsidian img-fallback-savanna">
+                                        ${vid ? `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${escapeHtml(vid)}" title="${escapeHtml(c.name || 'Live Camera')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(c.name || 'Camera')}" class="w-full h-full object-cover">`}
+                                    </div>
+                                    <div class="p-6 flex items-start justify-between gap-4">
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-[0.22em] text-terracotta font-semibold">${escapeHtml(c.location || 'Mara Reserve')}</span>
+                                            <h2 class="font-editorial text-3xl text-obsidian mt-1">${escapeHtml(c.name || 'Camera Feed')}</h2>
+                                            <p class="text-sm text-obsidian/75 mt-1">${escapeHtml(c.note || '')}</p>
+                                        </div>
+                                        ${c.youtubeUrl ? `<a href="${escapeHtml(c.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-full bg-obsidian text-amber text-xs uppercase tracking-[0.15em] font-semibold">YouTube &nearr;</a>` : ''}
+                                    </div>
+                                </article>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openPostReader(slug) {
+            const post = CMS_POSTS.find(p => p.slug === slug);
+            if (!post) return;
+            setReaderOrigin('home');
+            const st = document.getElementById('readerSideTitle');
+            if (st) st.textContent = 'Reports & Highlights';
+            document.getElementById('readerSideNav').innerHTML = CMS_POSTS.map(p => `
+                <button onclick="openPostReader('${escapeHtml(p.slug)}')" class="shrink-0 lg:w-full text-left px-4 py-3 rounded-xl border transition-all ${p.slug === slug ? 'bg-terracotta text-obsidian border-terracotta font-semibold' : 'bg-obsidian/60 text-ivory/80 border-ivory/10 hover:border-amber/50'}">
+                    <span class="block text-xs sm:text-sm leading-snug">${escapeHtml(p.title)}</span>
+                </button>
+            `).join('');
+            document.getElementById('readerBreadcrumb').textContent = (post.category || 'Dispatch') + ' · ' + post.title;
+            document.getElementById('readerContent').innerHTML = `
+                <div class="relative h-72 sm:h-96 overflow-hidden img-fallback-savanna">
+                    <img src="${escapeHtml(post.image || '')}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover" onerror="this.style.opacity='0'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/25 to-transparent"></div>
+                    <div class="absolute bottom-7 left-6 right-6 sm:left-10 sm:right-10 text-ivory">
+                        <span class="inline-block bg-obsidian/75 text-amber text-[10px] uppercase tracking-[0.22em] px-3.5 py-1 rounded-full mb-2">${escapeHtml(post.category || 'Report')} · ${escapeHtml(post.date || '')}</span>
+                        <h1 class="font-editorial text-4xl sm:text-6xl font-medium leading-tight">${escapeHtml(post.title)}</h1>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-12">
+                    <p class="text-lg sm:text-xl text-obsidian/85 font-medium leading-relaxed pb-6 border-b border-obsidian/15">${escapeHtml(post.abstract || '')}</p>
+                    <div class="article-prose text-obsidian/85 text-base mt-7">${formatBody(post.body || '')}</div>
+                </div>
+            `;
+            document.getElementById('fullPageReader').classList.remove('hidden');
+            document.getElementById('readerScrollArea').scrollTop = 0;
+            lucide.createIcons();
+        }
+
+        function renderPostsView(tabObj) {
+            const box = document.getElementById('customTabContent');
+            if (!box) return;
+            const title = (tabObj && (tabObj.title || tabObj.label)) || 'Monthly Reports & Highlights';
+            const subtitle = (tabObj && tabObj.subtitle) || 'Click any card to read the full report or field dispatch.';
+            const items = CMS_POSTS.length ? CMS_POSTS : [
+                {
+                    slug: 'sample-monthly-report',
+                    title: 'Mara Triangle Monthly Field Report',
+                    category: 'Monthly Report',
+                    date: '2026-12-01',
+                    image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=85',
+                    abstract: 'Patrol summaries, river crossing notes, and predator monitoring highlights.',
+                    body: 'Add JSON files under content/posts/ and list them in content/posts/_index.json to publish new reports from Pages CMS.'
+                }
+            ];
+            box.innerHTML = `
+                <div class="space-y-10">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.28em] text-terracotta font-semibold">Dispatches</span>
+                        <h1 class="font-editorial text-4xl sm:text-6xl font-medium mt-2">${escapeHtml(title)}</h1>
+                        <p class="text-obsidian/75 text-base mt-3 max-w-3xl">${escapeHtml(subtitle)}</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${items.map(p => `
+                            <article onclick="openPostReader('${escapeHtml(p.slug)}')" class="group cursor-pointer bg-ivory border border-obsidian/15 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="relative h-52 overflow-hidden img-fallback-savanna">
+                                        <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover img-zoom" onerror="this.style.opacity='0'">
+                                        <span class="absolute top-4 left-4 bg-obsidian/80 text-amber text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full">${escapeHtml(p.category || 'Report')}</span>
+                                    </div>
+                                    <div class="p-6">
+                                        <span class="text-[11px] uppercase tracking-[0.18em] text-obsidian/50">${escapeHtml(p.date || '')}</span>
+                                        <h2 class="font-editorial text-2xl text-obsidian font-medium mt-1 group-hover:text-terracotta transition-colors">${escapeHtml(p.title)}</h2>
+                                        <p class="text-sm text-obsidian/75 leading-relaxed mt-2">${escapeHtml(p.abstract || '')}</p>
+                                    </div>
+                                </div>
+                                <div class="px-6 pb-6 text-xs uppercase tracking-[0.18em] font-semibold text-terracotta">Read Full Report &rarr;</div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadTabsCollection() {
+            try {
+                const res = await fetch('content/tabs/_index.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return null;
+                const idx = await res.json();
+                if (!idx || !Array.isArray(idx.files) || !idx.files.length) return null;
+                const items = await Promise.all(idx.files.map(async (f) => {
+                    const r = await fetch('content/tabs/' + f + '?v=' + Date.now(), { cache: 'no-store' });
+                    return r.ok ? r.json() : null;
+                }));
+                const valid = items.filter(Boolean);
+                return valid.length ? valid : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function loadPostsCollection() {
+            try {
+                const res = await fetch('content/posts/_index.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return null;
+                const idx = await res.json();
+                if (!idx || !Array.isArray(idx.files) || !idx.files.length) return null;
+                const items = await Promise.all(idx.files.map(async (f) => {
+                    const r = await fetch('content/posts/' + f + '?v=' + Date.now(), { cache: 'no-store' });
+                    if (!r.ok) return null;
+                    const data = await r.json();
+                    data.slug = data.slug || f.replace(/\.json$/i, '');
+                    return data;
+                }));
+                const valid = items.filter(Boolean);
+                return valid.length ? valid : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
         async function loadCmsContent() {
             const files = [
                 ['content/site.json', (d) => { applyBrandFromSite(d);
@@ -1778,6 +1986,8 @@ Every property card in the directory below opens a full detail view with coordin
                     }
                     if (!list.length) return;
                     CMS_TABS = list;
+                    const homeTab = list.find(t => t && t.id === 'home');
+                    if (homeTab) applyHomeTabOverrides(homeTab);
                     const visibleTabs = list.filter(t => t && t.visible !== false).sort((a,b) => (a.order||99)-(b.order||99));
                     if (visibleTabs.length) {
                         const nav = document.getElementById('desktopNav');
@@ -1821,6 +2031,23 @@ Every property card in the directory below opens a full detail view with coordin
             if (folderLodges && folderLodges.length && typeof lodgesData !== 'undefined') {
                 lodgesData.splice(0, lodgesData.length, ...folderLodges);
                 if (typeof renderLodges === 'function') renderLodges();
+            }
+        })();
+        (async () => {
+            const colTabs = await loadTabsCollection();
+            if (colTabs && colTabs.length) {
+                CMS_TABS = colTabs;
+                const homeTab = colTabs.find(t => t && t.id === 'home');
+                if (homeTab) applyHomeTabOverrides(homeTab);
+                const visibleTabs = colTabs.filter(t => t && t.visible !== false).sort((a,b) => (a.order||99)-(b.order||99));
+                const nav = document.getElementById('desktopNav');
+                if (nav && visibleTabs.length) {
+                    nav.innerHTML = visibleTabs.map(t => `<button data-tab="${escapeHtml(t.id)}" onclick="switchTab('${escapeHtml(t.id)}')" class="nav-tab-btn py-1 border-b-2 border-transparent hover:text-amber transition-colors">${escapeHtml(t.label)}</button>`).join('');
+                }
+            }
+            const colPosts = await loadPostsCollection();
+            if (colPosts && colPosts.length) {
+                CMS_POSTS = colPosts.sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
             }
         })();
         loadCmsContent();
