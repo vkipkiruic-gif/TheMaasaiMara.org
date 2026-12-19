@@ -853,6 +853,12 @@
     </div>
 
     <!-- Footer -->
+    <div id="tab-custom" class="tab-view hidden fade-panel pt-20">
+        <section class="bg-parchment text-obsidian min-h-screen py-20 md:py-28 px-6 md:px-12">
+            <div id="customTabContent" class="max-w-5xl mx-auto"></div>
+        </section>
+    </div>
+
     <footer class="bg-obsidian text-ivory border-t border-ivory/10 pt-14 pb-10 px-6 md:px-12">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
             <p>Maasai Mara National Reserve &middot; Narok County, Kenya</p>
@@ -864,23 +870,59 @@
         lucide.createIcons();
 
         const TAB_IDS = ['home', 'landscape', 'wonders', 'conservation', 'seasons', 'visit'];
+        let CMS_TABS = [];
 
         let readerOriginTab = 'home';
 
+        function renderCustomTab(tabObj) {
+            const box = document.getElementById('customTabContent');
+            if (!box) return;
+            const title = (tabObj && (tabObj.title || tabObj.label)) || 'Custom Page';
+            const subtitle = (tabObj && tabObj.subtitle) || '';
+            const heroImage = (tabObj && tabObj.heroImage) || 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=85';
+            const body = (tabObj && tabObj.body) || 'Add page content in Pages CMS under Navigation Tabs → body.';
+            box.innerHTML = `
+                <article class="bg-ivory border border-obsidian/15 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="relative h-72 sm:h-96 overflow-hidden img-fallback-savanna">
+                        <img src="${escapeHtml(heroImage)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover" onerror="this.style.opacity='0'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"></div>
+                        <div class="absolute bottom-7 left-6 right-6 sm:left-10 sm:right-10 text-ivory">
+                            <span class="inline-block bg-obsidian/75 text-amber text-[10px] uppercase tracking-[0.22em] px-3.5 py-1 rounded-full mb-2">Custom Page</span>
+                            <h1 class="font-editorial text-4xl sm:text-6xl font-medium leading-tight">${escapeHtml(title)}</h1>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-12 space-y-6">
+                        ${subtitle ? `<p class="text-lg sm:text-xl text-obsidian/85 font-medium leading-relaxed pb-6 border-b border-obsidian/15">${escapeHtml(subtitle)}</p>` : ''}
+                        <div class="article-prose text-obsidian/85 text-base">${formatBody(body)}</div>
+                    </div>
+                </article>
+            `;
+        }
+
         function switchTab(tabName) {
-            if (!TAB_IDS.includes(tabName)) tabName = 'home';
-            // Always close the full-page reader overlay when switching tabs
             const reader = document.getElementById('fullPageReader');
             if (reader && !reader.classList.contains('hidden')) {
                 reader.classList.add('hidden');
             }
-            TAB_IDS.forEach(id => {
+            const customTabObj = CMS_TABS.find(t => t && t.id === tabName);
+            const isBuiltIn = TAB_IDS.includes(tabName);
+            const effectiveView = isBuiltIn ? tabName : (customTabObj ? 'custom' : 'home');
+            const activeHighlight = (isBuiltIn || customTabObj) ? tabName : 'home';
+
+            if (effectiveView === 'custom') {
+                renderCustomTab(customTabObj);
+            }
+
+            const allViews = [...TAB_IDS, 'custom'];
+            allViews.forEach(id => {
                 const view = document.getElementById('tab-' + id);
-                if (view) view.classList.toggle('hidden', id !== tabName);
-                if (id === 'visit' && tabName === 'visit') selectExploreWay(activeExploreWay || 'lodges', false);
+                if (view) view.classList.toggle('hidden', id !== effectiveView);
             });
+            if (effectiveView === 'visit') {
+                selectExploreWay(activeExploreWay || 'lodges', false);
+            }
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                btn.classList.toggle('active-tab', btn.dataset.tab === tabName);
+                btn.classList.toggle('active-tab', btn.dataset.tab === activeHighlight);
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
             lucide.createIcons();
@@ -1679,9 +1721,20 @@ Every property card in the directory below opens a full detail view with coordin
 
         async function loadCmsContent() {
             const files = [
+                ['content/site.json', (d) => {
+                    if (!d || typeof d !== 'object') return;
+                    const h1 = document.querySelector('#tab-home h1');
+                    if (h1 && d.heroTitle) {
+                        h1.innerHTML = `${escapeHtml(d.heroTitle)} <span class="italic text-amber">${escapeHtml(d.heroItalic || '')}</span>`;
+                    }
+                    const sub = document.querySelector('#tab-home h1 + p');
+                    if (sub && d.heroSubtitle) sub.textContent = d.heroSubtitle;
+                }],
                 ['content/tabs.json', (d) => {
-                    if (!Array.isArray(d)) return;
-                    const visibleTabs = d.filter(t => t && t.visible !== false).sort((a,b) => (a.order||99)-(b.order||99));
+                    const list = Array.isArray(d) ? d : (Array.isArray(d && d.items) ? d.items : []);
+                    if (!list.length) return;
+                    CMS_TABS = list;
+                    const visibleTabs = list.filter(t => t && t.visible !== false).sort((a,b) => (a.order||99)-(b.order||99));
                     if (visibleTabs.length) {
                         const nav = document.getElementById('desktopNav');
                         if (nav) {
