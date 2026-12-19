@@ -1719,6 +1719,13 @@ Every property card in the directory below opens a full detail view with coordin
         setSeason('dry');
         switchTab('home');
 
+        
+        function unwrapCmsList(d) {
+            if (Array.isArray(d)) return d;
+            if (d && typeof d === 'object' && Array.isArray(d.items)) return d.items;
+            return [];
+        }
+
         async function loadCmsContent() {
             const files = [
                 ['content/site.json', (d) => {
@@ -1731,7 +1738,7 @@ Every property card in the directory below opens a full detail view with coordin
                     if (sub && d.heroSubtitle) sub.textContent = d.heroSubtitle;
                 }],
                 ['content/tabs.json', (d) => {
-                    const list = Array.isArray(d) ? d : (Array.isArray(d && d.items) ? d.items : []);
+                    const list = unwrapCmsList(d);
                     if (!list.length) return;
                     CMS_TABS = list;
                     const visibleTabs = list.filter(t => t && t.visible !== false).sort((a,b) => (a.order||99)-(b.order||99));
