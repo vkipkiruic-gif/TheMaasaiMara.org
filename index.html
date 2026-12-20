@@ -96,6 +96,23 @@
             transform: translateY(-10px);
             box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
         }
+    
+        :root {
+            --cms-bg: #f6f1e7;
+            --cms-obsidian: #12100e;
+            --cms-amber: #d89b3c;
+            --cms-terracotta: #c86d3b;
+        }
+        body.cms-edit-active [data-cms-editable] {
+            outline: 1px dashed rgba(216, 155, 60, 0.7);
+            outline-offset: 2px;
+            cursor: pointer;
+        }
+        body.cms-edit-active [data-cms-editable]:hover {
+            outline: 2px solid #d89b3c;
+            background-color: rgba(216, 155, 60, 0.08);
+        }
+
     </style>
 </head>
 <body class="antialiased selection:bg-terracotta selection:text-ivory">
@@ -173,11 +190,11 @@
                             Situated in southwestern Kenya along the Tanzanian border, Maasai Mara National Reserve forms the northern crown of the Greater Maasai Mara–Serengeti Ecosystem—an unbroken expanse of volcanic escarpments, black-cotton grasslands, and riverine corridors.
                         </p>
                         <div class="mt-9 flex flex-wrap items-center gap-4">
-                            <button onclick="switchTab('wonders')" data-cms="hero-cta-primary" class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-amber text-obsidian font-semibold text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-terracotta/25">
+                            <button onclick="switchTab('wonders')" class="inline-flex items-center gap-2.5 bg-terracotta hover:bg-amber text-obsidian font-semibold text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300 shadow-lg shadow-terracotta/25">
                                 Explore The Mara Wonders
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
-                            <button onclick="openReader('ecosystem-overview')" data-cms="hero-cta-secondary" class="inline-flex items-center gap-2.5 border border-ivory/35 hover:border-amber bg-obsidian/45 backdrop-blur-sm text-ivory font-medium text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300">
+                            <button onclick="openReader('ecosystem-overview')" class="inline-flex items-center gap-2.5 border border-ivory/35 hover:border-amber bg-obsidian/45 backdrop-blur-sm text-ivory font-medium text-xs uppercase tracking-[0.16em] px-8 py-4 rounded-full transition-all duration-300">
                                 Ecosystem Dossier
                             </button>
                             <a href="https://youtu.be/aT_dxFNZcI8?si=nL7qwMHSZzvoU8IG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-amber/50 hover:border-amber bg-obsidian/55 backdrop-blur-sm text-amber font-medium text-xs uppercase tracking-[0.16em] px-6 py-4 rounded-full transition-all duration-300">
@@ -595,7 +612,7 @@
                         <span class="absolute bottom-3 left-3 right-3 font-editorial text-lg text-ivory leading-tight">Leopard Tortoise</span>
                     </button>
                     <button onclick="openWonderReader('reptiles-amphibians')" class="akagera-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden border border-ivory/20 text-left sm:-translate-y-4 img-fallback-savanna">
-                        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=85" alt="Rock Python" class="w-full h-full object-cover img-zoom" onerror="this.style.opacity='0'">
+                        <img src="https://images.unsplash.com/photo-1535338454528-1b22dc2fe6ea?auto=format&fit=crop&w=800&q=85" alt="Rock Python" class="w-full h-full object-cover img-zoom" onerror="this.style.opacity='0'">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
                         <span class="absolute bottom-3 left-3 right-3 font-editorial text-xl text-ivory">Rock Python</span>
                     </button>
@@ -1736,31 +1753,13 @@ Every property card in the directory below opens a full detail view with coordin
             const titleEl = document.querySelector('.brand-title, .site-logo-text, [data-brand-title]');
             const subEl = document.querySelector('.brand-sub, .site-logo-sub, [data-brand-sub]');
             const imgEl = document.querySelector('.brand-logo-img, [data-brand-logo]');
-            const svgEl = document.querySelector('.brand-logo-svg');
             if (d.brandName && titleEl) {
-                titleEl.innerHTML = `${escapeHtml(d.brandName)}<span class="text-amber">${escapeHtml(d.brandTld || '.org')}</span>`;
+                titleEl.innerHTML = `${d.brandName}<span>${d.brandTld || '.org'}</span>`;
             }
             if (d.brandSub && subEl) subEl.textContent = d.brandSub;
             if (d.logoImage && imgEl) {
                 imgEl.src = d.logoImage;
-                imgEl.classList.remove('hidden');
-                imgEl.style.display = 'block';
-                if (svgEl) svgEl.classList.add('hidden');
-            }
-            if (d.footer && typeof d.footer === 'object') {
-                const footerWrap = document.querySelector('footer .max-w-7xl');
-                if (footerWrap) {
-                    const leftText = d.footer.tagline || d.footer.copyright || 'Maasai Mara National Reserve · Narok County, Kenya';
-                    const rightText = d.footer.contactEmail ? `${d.footer.copyright || ''} · ${d.footer.contactEmail}` : (d.footer.copyright || 'Greater Maasai Mara–Serengeti Ecosystem');
-                    const linksHtml = Array.isArray(d.footer.links) && d.footer.links.length
-                        ? `<div class="flex flex-wrap gap-4">${d.footer.links.map(l => `<a href="${escapeHtml(l.url || '#')}" class="hover:text-amber transition-colors">${escapeHtml(l.label || '')}</a>`).join('')}</div>`
-                        : '';
-                    footerWrap.innerHTML = `
-                        <p>${escapeHtml(leftText)}</p>
-                        ${linksHtml}
-                        <p>${escapeHtml(rightText)}</p>
-                    `;
-                }
+                imgEl.style.display = '';
             }
         }
 
@@ -1805,9 +1804,8 @@ Every property card in the directory below opens a full detail view with coordin
         function applyHomeTabOverrides(tabObj) {
             if (!tabObj || typeof tabObj !== 'object') return;
             const h1 = document.querySelector('#tab-home h1');
-            const customTitle = (tabObj.heroTitle || (tabObj.title && tabObj.title.trim().toLowerCase() !== 'home' ? tabObj.title : '')).trim();
-            if (h1 && customTitle) {
-                h1.textContent = customTitle;
+            if (h1 && tabObj.title) {
+                h1.textContent = tabObj.title;
             }
             const sub = document.querySelector('#tab-home h1 + p');
             if (sub && tabObj.subtitle) {
@@ -1989,109 +1987,162 @@ Every property card in the directory below opens a full detail view with coordin
         }
 
 
-        function applyFullCmsOverrides(site) {
-            if (!site || typeof site !== 'object') return;
-            applyBrandFromSite(site);
+        const VISUAL_OVERRIDES = {
+            colors: { bg: '#f6f1e7', obsidian: '#12100e', amber: '#d89b3c', terracotta: '#c86d3b' },
+            logoImage: '',
+            heroImage: '',
+            heroTitle: '',
+            heroSubtitle: '',
+            readMore: {},
+            links: {}
+        };
 
-            // Hero kicker, title, italic, subtitle, image, video, CTAs
-            const kickerEl = document.querySelector('#tab-home .text-amber.font-medium');
-            if (kickerEl && site.heroKicker) kickerEl.textContent = site.heroKicker;
+        function applyVisualOverrides(ov) {
+            if (!ov || typeof ov !== 'object') return;
+            Object.assign(VISUAL_OVERRIDES, ov);
+            const c = ov.colors || {};
+            const root = document.documentElement.style;
+            if (c.bg) root.setProperty('--cms-bg', c.bg);
+            if (c.obsidian) root.setProperty('--cms-obsidian', c.obsidian);
+            if (c.amber) root.setProperty('--cms-amber', c.amber);
+            if (c.terracotta) root.setProperty('--cms-terracotta', c.terracotta);
 
+            if (ov.logoImage) {
+                const img = document.querySelector('.brand-logo-img');
+                const svg = document.querySelector('.brand-logo-svg');
+                if (img) { img.src = ov.logoImage; img.classList.remove('hidden'); img.style.display = 'block'; }
+                if (svg) svg.classList.add('hidden');
+            }
+            if (ov.heroImage) {
+                const heroImg = document.querySelector('#tab-home section img.hero-bg-anim');
+                if (heroImg) { heroImg.src = ov.heroImage; heroImg.style.opacity = '1'; }
+            }
             const h1 = document.querySelector('#tab-home h1');
-            if (h1 && site.heroTitle) {
-                h1.innerHTML = `${escapeHtml(site.heroTitle)} <span class="italic text-amber">${escapeHtml(site.heroItalic || '')}</span>`;
+            if (h1 && ov.heroTitle && ov.heroTitle.toLowerCase() !== 'home') {
+                h1.textContent = ov.heroTitle;
             }
             const sub = document.querySelector('#tab-home h1 + p');
-            if (sub && site.heroSubtitle) sub.textContent = site.heroSubtitle;
+            if (sub && ov.heroSubtitle) sub.textContent = ov.heroSubtitle;
 
-            if (site.heroImage) {
-                const heroImg = document.querySelector('#tab-home section img.hero-bg-anim');
-                if (heroImg) { heroImg.src = site.heroImage; heroImg.style.opacity = '1'; }
-            }
-            if (site.heroVideoUrl) {
-                const vidId = getYouTubeId(site.heroVideoUrl);
-                const iframe = document.querySelector('#tab-home iframe');
-                if (iframe && vidId) iframe.src = `https://www.youtube-nocookie.com/embed/${vidId}`;
-                const ytLink = document.querySelector('#tab-home a[href*="youtu"]');
-                if (ytLink) ytLink.href = site.heroVideoUrl;
-            }
-            const cta1 = document.querySelector('[data-cms="hero-cta-primary"]');
-            if (cta1 && site.heroCtaLabel) cta1.firstChild.textContent = site.heroCtaLabel + ' ';
-            const cta2 = document.querySelector('[data-cms="hero-cta-secondary"]');
-            if (cta2 && site.heroSecondaryCtaLabel) cta2.textContent = site.heroSecondaryCtaLabel;
-
-            // Hero stats strip (4 items)
-            if (Array.isArray(site.heroStats) && site.heroStats.length) {
-                const statCols = document.querySelectorAll('#tab-home .border-t.border-ivory\/10 .grid > div');
-                site.heroStats.slice(0, statCols.length).forEach((st, i) => {
-                    const spans = statCols[i].querySelectorAll('span');
-                    if (spans[0] && st.value) spans[0].textContent = st.value;
-                    if (spans[1] && st.label) spans[1].textContent = st.label;
-                });
-            }
-
-            // Home 3 staggered cards
-            if (Array.isArray(site.homeCards) && site.homeCards.length) {
-                const btns = document.querySelectorAll('#tab-home .grid-cols-3 > button');
-                site.homeCards.slice(0, btns.length).forEach((card, i) => {
-                    const img = btns[i].querySelector('img');
-                    const lbl = btns[i].querySelector('span');
-                    if (img && card.image) { img.src = card.image; img.style.opacity = '1'; }
-                    if (lbl && card.label) lbl.textContent = card.label;
-                    if (card.targetId) btns[i].setAttribute('onclick', `openWonderReader('${escapeHtml(card.targetId)}')`);
-                });
-            }
-
-            // Mara Wonders strips (titles, subtitles, and all 30 cards)
-            const wonderSections = document.querySelectorAll('#tab-wonders > section');
-            if (Array.isArray(site.wonderStrips) && site.wonderStrips.length) {
-                site.wonderStrips.slice(0, wonderSections.length).forEach((strip, i) => {
-                    const sec = wonderSections[i];
-                    const h2 = sec.querySelector('h2');
-                    const p = sec.querySelector('p');
-                    if (h2 && strip.title) h2.innerHTML = strip.title;
-                    if (p && strip.subtitle) p.textContent = strip.subtitle;
-                    if (Array.isArray(strip.cards)) {
-                        const btns = sec.querySelectorAll('button.akagera-card');
-                        strip.cards.slice(0, btns.length).forEach((c, j) => {
-                            const img = btns[j].querySelector('img');
-                            const lbl = btns[j].querySelector('span');
-                            if (img && c.image) { img.src = c.image; img.style.opacity = '1'; }
-                            if (lbl && c.label) lbl.textContent = c.label;
-                            if (c.targetId) btns[j].setAttribute('onclick', `openWonderReader('${escapeHtml(c.targetId)}')`);
-                        });
+            if (ov.readMore && typeof ov.readMore === 'object') {
+                Object.entries(ov.readMore).forEach(([key, entry]) => {
+                    if (!entry) return;
+                    if (typeof WONDERS_DATA !== 'undefined' && WONDERS_DATA[key]) {
+                        if (entry.title) WONDERS_DATA[key].title = entry.title;
+                        if (entry.body) WONDERS_DATA[key].body = entry.body;
+                        if (entry.image) WONDERS_DATA[key].image = entry.image;
                     }
-                });
-            }
-
-            // Conservation cards (3 cards)
-            if (Array.isArray(site.conservationCards) && site.conservationCards.length) {
-                const arts = document.querySelectorAll('#tab-conservation article');
-                site.conservationCards.slice(0, arts.length).forEach((c, i) => {
-                    const img = arts[i].querySelector('img');
-                    const h3 = arts[i].querySelector('h3');
-                    const p = arts[i].querySelector('p');
-                    if (img && c.image) { img.src = c.image; img.style.opacity = '1'; }
-                    if (h3 && c.title) h3.textContent = c.title;
-                    if (p && c.desc) p.textContent = c.desc;
-                });
-            }
-
-            // Visit 5 cards
-            if (Array.isArray(site.visitCards) && site.visitCards.length) {
-                const btns = document.querySelectorAll('#tab-visit .explore-card');
-                site.visitCards.slice(0, btns.length).forEach((c, i) => {
-                    const img = btns[i].querySelector('img');
-                    const lbl = btns[i].querySelector('span');
-                    if (img && c.image) { img.src = c.image; img.style.opacity = '1'; }
-                    if (lbl && c.label) lbl.textContent = c.label;
                 });
             }
         }
 
+        async function loadVisualOverrides() {
+            try {
+                const res = await fetch('content/visual-overrides.json?v=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    applyVisualOverrides(data);
+                }
+            } catch (_) {}
+            try {
+                const saved = localStorage.getItem('tmm_visual_overrides_draft');
+                if (saved && new URLSearchParams(location.search).get('edit') === '1') {
+                    applyVisualOverrides(JSON.parse(saved));
+                }
+            } catch (_) {}
+        }
+
+        function initVisualEditOverlay() {
+            const params = new URLSearchParams(location.search);
+            if (params.get('edit') !== '1') return;
+            document.body.classList.add('cms-edit-active');
+
+            // Tag key elements for click-to-edit
+            document.querySelectorAll('#tab-home h1, #tab-home h1 + p, #tab-wonders h2, #tab-wonders p, .akagera-card span, footer p').forEach((el, i) => {
+                el.setAttribute('data-cms-editable', el.dataset.cmsEditable || ('slot_' + i));
+            });
+
+            const bar = document.createElement('div');
+            bar.id = 'cmsVisualBar';
+            bar.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;background:#12100e;color:#f6f1e7;border:1px solid rgba(216,155,60,0.6);border-radius:16px;padding:14px;width:320px;box-shadow:0 20px 50px rgba(0,0,0,0.45);font-family:system-ui,sans-serif;font-size:12px;';
+            bar.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong style="color:#d89b3c;letter-spacing:0.08em;text-transform:uppercase;">Visual Edit Mode (?edit=1)</strong>
+                    <button id="cmsCloseBar" style="background:none;border:none;color:#f6f1e7;cursor:pointer;">✕</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;">
+                    <label style="display:flex;flex-direction:column;gap:2px;">BG <input type="color" id="cmsColBg" value="${VISUAL_OVERRIDES.colors.bg}"></label>
+                    <label style="display:flex;flex-direction:column;gap:2px;">Dark <input type="color" id="cmsColDark" value="${VISUAL_OVERRIDES.colors.obsidian}"></label>
+                    <label style="display:flex;flex-direction:column;gap:2px;">Amber <input type="color" id="cmsColAmber" value="${VISUAL_OVERRIDES.colors.amber}"></label>
+                    <label style="display:flex;flex-direction:column;gap:2px;">Accent <input type="color" id="cmsColTerr" value="${VISUAL_OVERRIDES.colors.terracotta}"></label>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+                    <input id="cmsLogoInput" placeholder="Logo image URL (/images/uploads/...)" value="${escapeHtml(VISUAL_OVERRIDES.logoImage || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                    <input id="cmsHeroImgInput" placeholder="Hero background image URL" value="${escapeHtml(VISUAL_OVERRIDES.heroImage || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                    <input id="cmsHeroTitleInput" placeholder="Hero title (not 'Home')" value="${escapeHtml(VISUAL_OVERRIDES.heroTitle || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button id="cmsApplyBtn" style="flex:1;padding:7px;border-radius:999px;border:none;background:#d89b3c;color:#12100e;font-weight:700;cursor:pointer;">Apply</button>
+                    <button id="cmsDownloadBtn" style="flex:1;padding:7px;border-radius:999px;border:1px solid #d89b3c;background:transparent;color:#d89b3c;font-weight:600;cursor:pointer;">Download JSON</button>
+                    <button id="cmsCopyBtn" style="width:100%;padding:6px;border-radius:999px;border:1px solid #444;background:#1d1916;color:#f6f1e7;cursor:pointer;">Copy Overrides JSON</button>
+                </div>
+            `;
+            document.body.appendChild(bar);
+
+            const collect = () => ({
+                colors: {
+                    bg: document.getElementById('cmsColBg').value,
+                    obsidian: document.getElementById('cmsColDark').value,
+                    amber: document.getElementById('cmsColAmber').value,
+                    terracotta: document.getElementById('cmsColTerr').value
+                },
+                logoImage: document.getElementById('cmsLogoInput').value.trim(),
+                heroImage: document.getElementById('cmsHeroImgInput').value.trim(),
+                heroTitle: document.getElementById('cmsHeroTitleInput').value.trim(),
+                heroSubtitle: (document.querySelector('#tab-home h1 + p') || {}).textContent || '',
+                readMore: VISUAL_OVERRIDES.readMore || {},
+                links: VISUAL_OVERRIDES.links || {}
+            });
+
+            document.getElementById('cmsApplyBtn').onclick = () => {
+                const next = collect();
+                applyVisualOverrides(next);
+                localStorage.setItem('tmm_visual_overrides_draft', JSON.stringify(next));
+            };
+            document.getElementById('cmsDownloadBtn').onclick = () => {
+                const next = collect();
+                const blob = new Blob([JSON.stringify(next, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'visual-overrides.json';
+                a.click();
+            };
+            document.getElementById('cmsCopyBtn').onclick = async () => {
+                const next = collect();
+                await navigator.clipboard.writeText(JSON.stringify(next, null, 2));
+                document.getElementById('cmsCopyBtn').textContent = 'Copied! Paste into content/visual-overrides.json';
+            };
+            document.getElementById('cmsCloseBar').onclick = () => {
+                bar.remove();
+                document.body.classList.remove('cms-edit-active');
+            };
+
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-cms-editable]');
+                if (!target || bar.contains(e.target)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const updated = prompt('Edit text (or leave blank to cancel):', target.textContent.trim());
+                if (updated !== null) {
+                    target.textContent = updated;
+                    localStorage.setItem('tmm_visual_overrides_draft', JSON.stringify(collect()));
+                }
+            }, true);
+        }
+
         async function loadCmsContent() {
             const files = [
-                ['content/site.json', (d) => { applyFullCmsOverrides(d);
+                ['content/site.json', (d) => { applyBrandFromSite(d);
                     if (!d || typeof d !== 'object') return;
                     const h1 = document.querySelector('#tab-home h1');
                     if (h1 && d.heroTitle) {
@@ -2171,6 +2222,7 @@ Every property card in the directory below opens a full detail view with coordin
                 CMS_POSTS = colPosts.sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
             }
         })();
+        loadVisualOverrides().then(initVisualEditOverlay);
         loadCmsContent();
 </script>
 </body>
