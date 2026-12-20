@@ -5,8 +5,42 @@ media:
   rename: safe
 
 content:
+  - name: visual_overrides
+    label: Visual Overrides (Colors, Hero & Read More)
+    type: file
+    path: content/visual-overrides.json
+    format: json
+    fields:
+      - name: logoImage
+        label: Logo Image
+        type: image
+      - name: heroImage
+        label: Hero Background Image
+        type: image
+      - name: heroTitle
+        label: Hero Title
+        type: string
+      - name: heroSubtitle
+        label: Hero Subtitle
+        type: text
+      - name: colors
+        label: Palette Colors
+        type: object
+        fields:
+          - name: bg
+            label: Background Hex
+            type: string
+          - name: obsidian
+            label: Dark Surface Hex
+            type: string
+          - name: amber
+            label: Primary Accent Hex
+            type: string
+          - name: terracotta
+            label: Secondary Accent Hex
+            type: string
   - name: site
-    label: Site Settings, Logo, Hero, Cards & Footer
+    label: Site Settings, Logo, Hero & Footer
     type: file
     path: content/site.json
     format: json
@@ -23,9 +57,6 @@ content:
       - name: logoImage
         label: Custom Logo Image
         type: image
-      - name: heroKicker
-        label: Hero Kicker
-        type: string
       - name: heroTitle
         label: Hero Title
         type: string
@@ -38,81 +69,6 @@ content:
       - name: heroImage
         label: Hero Image
         type: image
-      - name: heroVideoUrl
-        label: Featured Film YouTube URL
-        type: string
-      - name: heroCtaLabel
-        label: Primary CTA Button
-        type: string
-      - name: heroSecondaryCtaLabel
-        label: Secondary CTA Button
-        type: string
-      - name: heroStats
-        label: Hero Stats (4 items)
-        type: object
-        list: true
-        fields:
-          - name: value
-            label: Value
-            type: string
-          - name: label
-            label: Label
-            type: string
-      - name: homeCards
-        label: Home Featured Cards (3 cards)
-        type: object
-        list: true
-        fields: &card_link_fields
-          - name: label
-            label: Label
-            type: string
-          - name: image
-            label: Photo
-            type: image
-          - name: targetId
-            label: Reader ID
-            type: string
-      - name: wonderStrips
-        label: Mara Wonders Strips (6 strips)
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Strip Heading (HTML ok)
-            type: string
-          - name: subtitle
-            label: Strip Description
-            type: text
-          - name: cards
-            label: Strip Cards (5 cards)
-            type: object
-            list: true
-            fields: *card_link_fields
-      - name: conservationCards
-        label: Conservation Cards (3 pillars)
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Title
-            type: string
-          - name: desc
-            label: Summary
-            type: text
-          - name: image
-            label: Photo
-            type: image
-      - name: visitCards
-        label: Visit Cards (5 ways)
-        type: object
-        list: true
-        fields:
-          - name: label
-            label: Label
-            type: string
-          - name: image
-            label: Photo
-            type: image
       - name: footer
         label: Footer
         type: object
@@ -145,7 +101,7 @@ content:
     format: json
     fields:
       - name: id
-        label: Tab ID
+        label: Tab ID (e.g. home, reports, live-cams)
         type: string
       - name: label
         label: Nav Label
@@ -205,23 +161,23 @@ content:
         label: Title
         type: string
       - name: category
-        label: Category
+        label: Category (Monthly Report, Highlight, Dispatch)
         type: string
       - name: date
-        label: Date
+        label: Date (YYYY-MM-DD)
         type: string
       - name: image
-        label: Cover Photo
+        label: Cover Photo / Screenshot
         type: image
       - name: abstract
         label: Short Abstract
         type: text
       - name: body
-        label: Full Article
+        label: Full Article / Report
         type: rich-text
 
   - name: wonders
-    label: Mara Wonders Readings
+    label: Mara Wonders
     type: file
     path: content/wonders.json
     format: json
@@ -275,21 +231,9 @@ content:
         label: Great Migration
         type: object
         fields: *wonder_fields
-      - name: mammals
-        label: Mammal List
-        type: object
-        fields: *wonder_fields
-      - name: birds
-        label: Bird List
-        type: object
-        fields: *wonder_fields
-      - name: reptiles-amphibians
-        label: Reptiles & Amphibians
-        type: object
-        fields: *wonder_fields
 
   - name: conservation
-    label: Conservation Readings
+    label: Conservation
     type: file
     path: content/conservation.json
     format: json
