@@ -2052,44 +2052,104 @@ Every property card in the directory below opens a full detail view with coordin
             } catch (_) {}
         }
 
+        function setReaderOriginLabel(originKey, fallbackTitle) {
+            const map = {
+                home: 'Home',
+                landscape: 'Landscape',
+                wonders: 'Wonders',
+                conservation: 'Conservation',
+                seasons: 'Seasons',
+                visit: 'Visit',
+                cameras: 'Live Cameras',
+                posts: 'Reports'
+            };
+            const label = map[(originKey || '').toLowerCase()] || fallbackTitle || 'Wonders';
+            const el = document.getElementById('readerOriginLabel');
+            if (el) el.textContent = label.toUpperCase();
+        }
+
+        function isEditAuthorized() {
+            const params = new URLSearchParams(location.search);
+            if (params.get('edit') !== '1') return false;
+            const key = params.get('key') || '';
+            const hashKey = (location.hash || '').replace(/^#key=/, '');
+            const unlocked = sessionStorage.getItem('tmm_edit_unlocked') === '1';
+            // If a key is supplied in URL/hash, store it for the session; otherwise prompt once for a passphrase
+            if (key || hashKey) {
+                sessionStorage.setItem('tmm_edit_key_hint', key || hashKey);
+                sessionStorage.setItem('tmm_edit_unlocked', '1');
+                return true;
+            }
+            if (unlocked) return true;
+            const entered = prompt('Editor passcode required for ?edit=1 (leave blank to view normally):');
+            if (!entered) return false;
+            sessionStorage.setItem('tmm_edit_unlocked', '1');
+            return true;
+        }
+
         function initVisualEditOverlay() {
             const params = new URLSearchParams(location.search);
             if (params.get('edit') !== '1') return;
+            if (!isEditAuthorized()) return;
+
             document.body.classList.add('cms-edit-active');
 
-            // Tag key elements for click-to-edit
-            document.querySelectorAll('#tab-home h1, #tab-home h1 + p, #tab-wonders h2, #tab-wonders p, .akagera-card span, footer p').forEach((el, i) => {
-                el.setAttribute('data-cms-editable', el.dataset.cmsEditable || ('slot_' + i));
+            // Tag text, images, and links/cards for in-page editing
+            document.querySelectorAll('#tab-home h1, #tab-home h1 + p, #tab-wonders h2, #tab-wonders p, .akagera-card, #tab-home .grid-cols-3 > button, #tab-conservation article, #tab-visit .explore-card, footer p, footer a').forEach((el, i) => {
+                if (!el.hasAttribute('data-cms-editable')) {
+                    el.setAttribute('data-cms-editable', 'slot_' + i);
+                }
             });
 
-            const bar = document.createElement('div');
-            bar.id = 'cmsVisualBar';
-            bar.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;background:#12100e;color:#f6f1e7;border:1px solid rgba(216,155,60,0.6);border-radius:16px;padding:14px;width:320px;box-shadow:0 20px 50px rgba(0,0,0,0.45);font-family:system-ui,sans-serif;font-size:12px;';
-            bar.innerHTML = `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <strong style="color:#d89b3c;letter-spacing:0.08em;text-transform:uppercase;">Visual Edit Mode (?edit=1)</strong>
-                    <button id="cmsCloseBar" style="background:none;border:none;color:#f6f1e7;cursor:pointer;">✕</button>
+            const drawer = document.createElement('aside');
+            drawer.id = 'cmsInspectorDrawer';
+            drawer.style.cssText = 'position:fixed;top:0;right:0;height:100vh;width:360px;max-width:95vw;z-index:99999;background:#12100e;color:#f6f1e7;border-left:1px solid rgba(216,155,60,0.55);padding:16px;overflow-y:auto;box-shadow:-16px 0 40px rgba(0,0,0,0.5);font-family:system-ui,sans-serif;font-size:12px;';
+            drawer.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <div>
+                        <div style="color:#d89b3c;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Visual Inspector (v7)</div>
+                        <div style="opacity:0.7;font-size:11px;">Click any text, card, image, or link on the page</div>
+                    </div>
+                    <button id="cmsLockBtn" style="padding:4px 8px;border-radius:8px;border:1px solid #555;background:#1e1a16;color:#f6f1e7;cursor:pointer;">Lock</button>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;">
+
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;">
                     <label style="display:flex;flex-direction:column;gap:2px;">BG <input type="color" id="cmsColBg" value="${VISUAL_OVERRIDES.colors.bg}"></label>
                     <label style="display:flex;flex-direction:column;gap:2px;">Dark <input type="color" id="cmsColDark" value="${VISUAL_OVERRIDES.colors.obsidian}"></label>
                     <label style="display:flex;flex-direction:column;gap:2px;">Amber <input type="color" id="cmsColAmber" value="${VISUAL_OVERRIDES.colors.amber}"></label>
                     <label style="display:flex;flex-direction:column;gap:2px;">Accent <input type="color" id="cmsColTerr" value="${VISUAL_OVERRIDES.colors.terracotta}"></label>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
-                    <input id="cmsLogoInput" placeholder="Logo image URL (/images/uploads/...)" value="${escapeHtml(VISUAL_OVERRIDES.logoImage || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
-                    <input id="cmsHeroImgInput" placeholder="Hero background image URL" value="${escapeHtml(VISUAL_OVERRIDES.heroImage || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
-                    <input id="cmsHeroTitleInput" placeholder="Hero title (not 'Home')" value="${escapeHtml(VISUAL_OVERRIDES.heroTitle || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+
+                <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;margin-bottom:12px;">
+                    <div style="color:#d89b3c;font-weight:600;margin-bottom:6px;">Selected Element</div>
+                    <label style="display:block;margin-bottom:6px;">Text / Label
+                        <textarea id="cmsSelText" rows="3" style="width:100%;margin-top:3px;padding:6px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;"></textarea>
+                    </label>
+                    <label style="display:block;margin-bottom:6px;">Image URL (or /images/uploads/...)
+                        <input id="cmsSelImage" style="width:100%;margin-top:3px;padding:6px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                    </label>
+                    <label style="display:block;margin-bottom:6px;">Link URL or Reader ID
+                        <input id="cmsSelLink" style="width:100%;margin-top:3px;padding:6px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                    </label>
+                    <label style="display:block;margin-bottom:6px;">Read More Body (HTML/Text)
+                        <textarea id="cmsSelBody" rows="4" style="width:100%;margin-top:3px;padding:6px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;"></textarea>
+                    </label>
+                    <button id="cmsSaveElementBtn" style="width:100%;padding:8px;border-radius:999px;border:none;background:#d89b3c;color:#12100e;font-weight:700;cursor:pointer;">Apply to Element</button>
                 </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <button id="cmsApplyBtn" style="flex:1;padding:7px;border-radius:999px;border:none;background:#d89b3c;color:#12100e;font-weight:700;cursor:pointer;">Apply</button>
-                    <button id="cmsDownloadBtn" style="flex:1;padding:7px;border-radius:999px;border:1px solid #d89b3c;background:transparent;color:#d89b3c;font-weight:600;cursor:pointer;">Download JSON</button>
-                    <button id="cmsCopyBtn" style="width:100%;padding:6px;border-radius:999px;border:1px solid #444;background:#1d1916;color:#f6f1e7;cursor:pointer;">Copy Overrides JSON</button>
+
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    <input id="cmsLogoInput" placeholder="Logo image URL" value="${escapeHtml(VISUAL_OVERRIDES.logoImage || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                    <input id="cmsHeroImgInput" placeholder="Hero background image URL" value="${escapeHtml(VISUAL_OVERRIDES.heroImage || '')}" style="padding:6px 8px;border-radius:8px;border:1px solid #333;background:#1d1916;color:#fff;">
+                    <button id="cmsDownloadBtn" style="padding:7px;border-radius:999px;border:1px solid #d89b3c;background:transparent;color:#d89b3c;font-weight:600;cursor:pointer;">Download visual-overrides.json</button>
+                    <button id="cmsCopyBtn" style="padding:7px;border-radius:999px;border:1px solid #444;background:#1d1916;color:#f6f1e7;cursor:pointer;">Copy Overrides JSON</button>
                 </div>
             `;
-            document.body.appendChild(bar);
+            document.body.appendChild(drawer);
 
-            const collect = () => ({
+            let activeTarget = null;
+            let activeKey = '';
+
+            const collectOverrides = () => ({
                 colors: {
                     bg: document.getElementById('cmsColBg').value,
                     obsidian: document.getElementById('cmsColDark').value,
@@ -2098,46 +2158,91 @@ Every property card in the directory below opens a full detail view with coordin
                 },
                 logoImage: document.getElementById('cmsLogoInput').value.trim(),
                 heroImage: document.getElementById('cmsHeroImgInput').value.trim(),
-                heroTitle: document.getElementById('cmsHeroTitleInput').value.trim(),
+                heroTitle: (document.querySelector('#tab-home h1') || {}).textContent || '',
                 heroSubtitle: (document.querySelector('#tab-home h1 + p') || {}).textContent || '',
                 readMore: VISUAL_OVERRIDES.readMore || {},
                 links: VISUAL_OVERRIDES.links || {}
             });
 
-            document.getElementById('cmsApplyBtn').onclick = () => {
-                const next = collect();
-                applyVisualOverrides(next);
-                localStorage.setItem('tmm_visual_overrides_draft', JSON.stringify(next));
+            document.addEventListener('click', (e) => {
+                if (drawer.contains(e.target)) return;
+                const target = e.target.closest('[data-cms-editable]');
+                if (!target) return;
+                e.preventDefault();
+                e.stopPropagation();
+
+                activeTarget = target;
+                const onclickAttr = target.getAttribute('onclick') || '';
+                const matchId = onclickAttr.match(/openWonderReader\('([^']+)'\)/);
+                activeKey = matchId ? matchId[1] : target.getAttribute('data-cms-editable');
+
+                const labelEl = target.querySelector('span') || target;
+                const imgEl = target.querySelector('img');
+                const anchorEl = target.tagName === 'A' ? target : target.querySelector('a');
+
+                document.getElementById('cmsSelText').value = (labelEl.textContent || '').trim();
+                document.getElementById('cmsSelImage').value = imgEl ? (imgEl.getAttribute('src') || '') : '';
+                document.getElementById('cmsSelLink').value = anchorEl ? (anchorEl.getAttribute('href') || '') : (matchId ? matchId[1] : '');
+                const rm = (VISUAL_OVERRIDES.readMore && VISUAL_OVERRIDES.readMore[activeKey]) || {};
+                document.getElementById('cmsSelBody').value = rm.body || '';
+            }, true);
+
+            document.getElementById('cmsSaveElementBtn').onclick = () => {
+                if (!activeTarget) return;
+                const nextText = document.getElementById('cmsSelText').value;
+                const nextImg = document.getElementById('cmsSelImage').value.trim();
+                const nextLink = document.getElementById('cmsSelLink').value.trim();
+                const nextBody = document.getElementById('cmsSelBody').value;
+
+                const labelEl = activeTarget.querySelector('span') || activeTarget;
+                labelEl.textContent = nextText;
+
+                const imgEl = activeTarget.querySelector('img');
+                if (imgEl && nextImg) {
+                    imgEl.src = nextImg;
+                    imgEl.style.opacity = '1';
+                }
+                if (activeTarget.tagName === 'A' && nextLink) {
+                    activeTarget.setAttribute('href', nextLink);
+                }
+                if (nextLink) {
+                    VISUAL_OVERRIDES.links[activeKey] = nextLink;
+                }
+                if (nextBody || nextImg || nextText) {
+                    VISUAL_OVERRIDES.readMore[activeKey] = {
+                        title: nextText,
+                        image: nextImg,
+                        body: nextBody
+                    };
+                    if (typeof WONDERS_DATA !== 'undefined' && WONDERS_DATA[activeKey]) {
+                        if (nextText) WONDERS_DATA[activeKey].title = nextText;
+                        if (nextImg) WONDERS_DATA[activeKey].image = nextImg;
+                        if (nextBody) WONDERS_DATA[activeKey].body = nextBody;
+                    }
+                }
+                const full = collectOverrides();
+                applyVisualOverrides(full);
+                localStorage.setItem('tmm_visual_overrides_draft', JSON.stringify(full));
             };
+
             document.getElementById('cmsDownloadBtn').onclick = () => {
-                const next = collect();
-                const blob = new Blob([JSON.stringify(next, null, 2)], { type: 'application/json' });
+                const blob = new Blob([JSON.stringify(collectOverrides(), null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
                 a.download = 'visual-overrides.json';
                 a.click();
             };
+
             document.getElementById('cmsCopyBtn').onclick = async () => {
-                const next = collect();
-                await navigator.clipboard.writeText(JSON.stringify(next, null, 2));
+                await navigator.clipboard.writeText(JSON.stringify(collectOverrides(), null, 2));
                 document.getElementById('cmsCopyBtn').textContent = 'Copied! Paste into content/visual-overrides.json';
             };
-            document.getElementById('cmsCloseBar').onclick = () => {
-                bar.remove();
+
+            document.getElementById('cmsLockBtn').onclick = () => {
+                sessionStorage.removeItem('tmm_edit_unlocked');
+                drawer.remove();
                 document.body.classList.remove('cms-edit-active');
             };
-
-            document.addEventListener('click', (e) => {
-                const target = e.target.closest('[data-cms-editable]');
-                if (!target || bar.contains(e.target)) return;
-                e.preventDefault();
-                e.stopPropagation();
-                const updated = prompt('Edit text (or leave blank to cancel):', target.textContent.trim());
-                if (updated !== null) {
-                    target.textContent = updated;
-                    localStorage.setItem('tmm_visual_overrides_draft', JSON.stringify(collect()));
-                }
-            }, true);
         }
 
         async function loadCmsContent() {

@@ -3,7 +3,7 @@
   "name": "themaasaimara-portal",
   "compatibility_date": "2026-12-20",
   "assets": {
-    "directory": "./.",
+    "directory": ".",
     "not_found_handling": "single-page-application"
   }
 }
