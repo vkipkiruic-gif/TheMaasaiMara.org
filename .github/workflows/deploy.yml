@@ -29,7 +29,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: preview
+          command: versions upload
 
       - name: Deploy Production (main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
