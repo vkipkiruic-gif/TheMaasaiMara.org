@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "themaasaimara-portal",
-  "compatibility_date": "2026-12-20",
+  "compatibility_date": "2026-12-24",
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   }
 }

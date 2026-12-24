@@ -1,0 +1,8 @@
+{
+  "name": "themaasaimara-portal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
