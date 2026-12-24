@@ -3,12 +3,12 @@ media:
   output: /images
 
 content:
-  - name: site_content
-    label: Site Content
+  - name: posts
+    label: Posts
     type: collection
-    path: content
+    path: content/posts
     view:
-      fields: [title, date]
+      fields: [title, date, draft]
     fields:
       - name: title
         label: Title
@@ -17,9 +17,100 @@ content:
       - name: date
         label: Date
         type: date
+      - name: excerpt
+        label: Excerpt
+        type: text
+        description: Short summary shown on cards and feeds
+      - name: read_more_label
+        label: Read More Label
+        type: string
+        default: Read more
+      - name: cover
+        label: Cover Image
+        type: image
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: content/tabs
+    view:
+      fields: [title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Excerpt / Meta Description
+        type: text
+      - name: read_more_label
+        label: Read More Label
+        type: string
+        default: Read more
       - name: cover
         label: Cover Image
         type: image
       - name: body
         label: Body
         type: rich-text
+
+  - name: lodges
+    label: Lodges
+    type: collection
+    path: content/lodges
+    view:
+      fields: [title]
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: excerpt
+        label: Summary / Excerpt
+        type: text
+      - name: read_more_label
+        label: CTA Label
+        type: string
+        default: View lodge
+      - name: cover
+        label: Cover Image
+        type: image
+      - name: body
+        label: Details
+        type: rich-text
+
+  - name: site_settings
+    label: Site Settings & Logo
+    type: file
+    path: content/settings.json
+    fields:
+      - name: site_name
+        label: Site Name
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: logo
+        label: Logo Image
+        type: image
+      - name: favicon
+        label: Favicon
+        type: image
+      - name: default_read_more
+        label: Default Read More Text
+        type: string
+        default: Read more
+      - name: contact_email
+        label: Contact Email
+        type: string
+      - name: footer_note
+        label: Footer Note
+        type: string
