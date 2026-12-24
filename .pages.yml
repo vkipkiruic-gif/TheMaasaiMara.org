@@ -1,70 +1,192 @@
+settings:
+  content:
+    merge: true
+
 media:
-  input: images/uploads
-  output: /images/uploads
+  input: images
+  output: /images
 
 content:
-  - name: site_overrides
-    label: Site & Visual Overrides
-    type: file
-    path: content/visual-overrides.json
-    fields:
-      - name: colors
-        label: Brand Colors
-        type: object
-        fields:
-          - name: bg
-            label: Background
-            type: string
-          - name: obsidian
-            label: Dark / Obsidian
-            type: string
-          - name: amber
-            label: Amber
-            type: string
-          - name: terracotta
-            label: Terracotta
-            type: string
-      - name: logoImage
-        label: Logo Image URL
-        type: image
-      - name: heroImage
-        label: Hero Image URL
-        type: image
-      - name: heroTitle
-        label: Hero Title
-        type: string
-      - name: heroSubtitle
-        label: Hero Subtitle
-        type: string
-
   - name: posts
-    label: Field Reports & Dossiers
+    label: Posts
     type: collection
     path: content/posts
-    filename: "{year}-{month}-{day}-{slug}.md"
-    extension: md
-    format: yaml-frontmatter
+    view:
+      fields: [title, date, draft]
     fields:
       - name: title
         label: Title
         type: string
         required: true
       - name: date
-        label: Publish Date
+        label: Date
         type: date
-        required: true
-      - name: section
-        label: Section
-        type: select
-        options:
-          values: [home, landscape, wonders, conservation, seasons, visit, cameras]
-        default: wonders
-      - name: coverImage
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: read_more_label
+        label: Read More Label
+        type: string
+        default: Read more
+      - name: cover
         label: Cover Image
         type: image
-      - name: summary
-        label: Summary
-        type: text
+      - name: youtube_url
+        label: YouTube URL
+        type: string
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link Text
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
       - name: body
         label: Body
         type: rich-text
+
+  - name: tabs
+    label: Pages & Tabs
+    type: collection
+    path: content/tabs
+    view:
+      fields: [title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: read_more_label
+        label: Read More Label
+        type: string
+        default: Read more
+      - name: cover
+        label: Cover Image
+        type: image
+      - name: youtube_url
+        label: YouTube URL
+        type: string
+      - name: tabs
+        label: Tabs / Sections
+        type: object
+        list: true
+        fields:
+          - name: tab_title
+            label: Tab Title
+            type: string
+          - name: tab_body
+            label: Tab Content
+            type: rich-text
+      - name: links
+        label: Extra Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link Text
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: lodges
+    label: Lodges
+    type: collection
+    path: content/lodges
+    view:
+      fields: [title]
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: read_more_label
+        label: Button Label
+        type: string
+        default: View lodge
+      - name: gallery
+        label: Gallery Images
+        type: image
+        list: true
+      - name: youtube_url
+        label: YouTube URL
+        type: string
+      - name: links
+        label: Booking & External Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link Text
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: body
+        label: Details
+        type: rich-text
+
+  - name: site_settings
+    label: Site Settings & Logo
+    type: file
+    path: content/settings.json
+    fields:
+      - name: site_name
+        label: Site Name
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: logo
+        label: Logo Image
+        type: image
+      - name: favicon
+        label: Favicon
+        type: image
+      - name: default_read_more
+        label: Default Read More Text
+        type: string
+        default: Read more
+      - name: nav_links
+        label: Navigation Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: footer_links
+        label: Footer Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: footer_note
+        label: Footer Note
+        type: string
