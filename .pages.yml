@@ -1,116 +1,70 @@
 media:
-  input: images
-  output: /images
+  input: images/uploads
+  output: /images/uploads
 
 content:
+  - name: site_overrides
+    label: Site & Visual Overrides
+    type: file
+    path: content/visual-overrides.json
+    fields:
+      - name: colors
+        label: Brand Colors
+        type: object
+        fields:
+          - name: bg
+            label: Background
+            type: string
+          - name: obsidian
+            label: Dark / Obsidian
+            type: string
+          - name: amber
+            label: Amber
+            type: string
+          - name: terracotta
+            label: Terracotta
+            type: string
+      - name: logoImage
+        label: Logo Image URL
+        type: image
+      - name: heroImage
+        label: Hero Image URL
+        type: image
+      - name: heroTitle
+        label: Hero Title
+        type: string
+      - name: heroSubtitle
+        label: Hero Subtitle
+        type: string
+
   - name: posts
-    label: Posts
+    label: Field Reports & Dossiers
     type: collection
     path: content/posts
-    view:
-      fields: [title, date, draft]
+    filename: "{year}-{month}-{day}-{slug}.md"
+    extension: md
+    format: yaml-frontmatter
     fields:
       - name: title
         label: Title
         type: string
         required: true
       - name: date
-        label: Date
+        label: Publish Date
         type: date
-      - name: excerpt
-        label: Excerpt
-        type: text
-        description: Short summary shown on cards and feeds
-      - name: read_more_label
-        label: Read More Label
-        type: string
-        default: Read more
-      - name: cover
+        required: true
+      - name: section
+        label: Section
+        type: select
+        options:
+          values: [home, landscape, wonders, conservation, seasons, visit, cameras]
+        default: wonders
+      - name: coverImage
         label: Cover Image
         type: image
-      - name: draft
-        label: Draft
-        type: boolean
-        default: false
+      - name: summary
+        label: Summary
+        type: text
       - name: body
         label: Body
         type: rich-text
-
-  - name: pages
-    label: Pages
-    type: collection
-    path: content/tabs
-    view:
-      fields: [title]
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: excerpt
-        label: Excerpt / Meta Description
-        type: text
-      - name: read_more_label
-        label: Read More Label
-        type: string
-        default: Read more
-      - name: cover
-        label: Cover Image
-        type: image
-      - name: body
-        label: Body
-        type: rich-text
-
-  - name: lodges
-    label: Lodges
-    type: collection
-    path: content/lodges
-    view:
-      fields: [title]
-    fields:
-      - name: title
-        label: Name
-        type: string
-        required: true
-      - name: excerpt
-        label: Summary / Excerpt
-        type: text
-      - name: read_more_label
-        label: CTA Label
-        type: string
-        default: View lodge
-      - name: cover
-        label: Cover Image
-        type: image
-      - name: body
-        label: Details
-        type: rich-text
-
-  - name: site_settings
-    label: Site Settings & Logo
-    type: file
-    path: content/settings.json
-    fields:
-      - name: site_name
-        label: Site Name
-        type: string
-        required: true
-      - name: tagline
-        label: Tagline
-        type: string
-      - name: logo
-        label: Logo Image
-        type: image
-      - name: favicon
-        label: Favicon
-        type: image
-      - name: default_read_more
-        label: Default Read More Text
-        type: string
-        default: Read more
-      - name: contact_email
-        label: Contact Email
-        type: string
-      - name: footer_note
-        label: Footer Note
-        type: string
