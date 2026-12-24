@@ -1,14 +1,12 @@
 {
+  "logoImage": "/images/uploads/screenshot-2026-12-24-121532.png",
+  "heroImage": "/images/uploads/gn021.webp",
+  "heroTitle": "Maasai Mara National Reserve",
+  "heroSubtitle": "Situated in southwestern Kenya along the Tanzanian border, Maasai Mara National Reserve forms the northern crown of the Greater Maasai Mara–Serengeti Ecosystem.",
   "colors": {
     "bg": "#f6f1e7",
     "obsidian": "#12100e",
     "amber": "#d89b3c",
     "terracotta": "#c86d3b"
-  },
-  "logoImage": "",
-  "heroImage": "",
-  "heroTitle": "Maasai Mara National Reserve",
-  "heroSubtitle": "Situated in southwestern Kenya along the Tanzanian border, Maasai Mara National Reserve forms the northern crown of the Greater Maasai Mara\u2013Serengeti Ecosystem.",
-  "readMore": {},
-  "links": {}
+  }
 }
